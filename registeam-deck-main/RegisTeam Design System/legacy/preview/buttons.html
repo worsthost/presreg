@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>RegisTeam — Buttons</title>
+<link rel="stylesheet" href="../colors_and_type.css" />
+<style>
+  body { margin: 0; padding: 22px 28px; background: var(--bg-1); }
+  .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .label { width: 110px; flex: 0 0 110px; font-size: 11px; font-weight: 700; letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--fg-2); }
+  .btn { font-family: var(--font-sans); font-size: 14px; font-weight: 600; line-height: 1; padding: 12px 18px; border-radius: 6px; cursor: pointer; border: 1px solid transparent; transition: background 150ms ease, transform 150ms ease, box-shadow 150ms ease, color 150ms ease, border-color 150ms ease; }
+  .btn-primary { background: var(--rt-blue-500); color: #fff; }
+  .btn-primary.h { background: var(--rt-blue-600); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+  .btn-secondary { background: transparent; color: var(--rt-blue-500); border-color: var(--rt-blue-500); }
+  .btn-secondary.h { background: var(--rt-blue-500); color: #fff; }
+  .btn-ghost { background: transparent; color: var(--fg-1); border-color: var(--border-default); }
+  .btn-ghost.h { background: var(--bg-2); border-color: var(--border-strong); }
+  .btn-cta { background: var(--rt-red-500); color: #fff; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; padding: 14px 22px; }
+  .btn-cta.h { background: var(--rt-red-600); }
+  .btn-disabled { background: var(--rt-grey-200); color: var(--fg-4); cursor: not-allowed; }
+  .btn-sm { padding: 8px 12px; font-size: 12px; border-radius: 6px; }
+</style>
+</head>
+<body>
+  <div class="grid">
+    <div class="row"><div class="label">Primary</div>
+      <button class="btn btn-primary">Discuss the project</button>
+      <button class="btn btn-primary h">Discuss the project</button>
+      <button class="btn btn-primary btn-sm">Get a quote</button>
+    </div>
+    <div class="row"><div class="label">Secondary</div>
+      <button class="btn btn-secondary">Get a consultation</button>
+      <button class="btn btn-secondary h">Get a consultation</button>
+      <button class="btn btn-ghost">Learn more</button>
+    </div>
+    <div class="row"><div class="label">Conversion CTA</div>
+      <button class="btn btn-cta">GET A TOLL-FREE AUDIT</button>
+      <button class="btn btn-cta h">GET FREE MEDIA PLAN</button>
+      <button class="btn btn-disabled">Sending…</button>
+    </div>
+  </div>
+</body>
+</html>

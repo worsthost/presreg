@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>RegisTeam — Stat Block</title>
+<link rel="stylesheet" href="../colors_and_type.css" />
+<style>
+  body { margin: 0; padding: 28px 26px; background: var(--bg-1); }
+  .row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto auto auto;
+    column-gap: 36px;
+    row-gap: 14px;
+    padding: 24px 20px;
+    border-top: 1px solid var(--border-default);
+    border-bottom: 1px solid var(--border-default);
+  }
+  .src {
+    grid-row: 1;
+    font-size: 11px;
+    color: var(--fg-3);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.2;
+  }
+  .num {
+    grid-row: 2;
+    font-size: 64px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--rt-red-500);
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+    display: flex;
+    align-items: baseline;
+    gap: 2px;
+  }
+  .num .small {
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .lbl {
+    grid-row: 3;
+    font-size: 13px;
+    color: var(--fg-2);
+    line-height: 1.45;
+    max-width: 240px;
+  }
+</style>
+</head>
+<body>
+  <div class="row">
+    <span class="src" style="grid-column: 1">Connectic · Facebook</span>
+    <span class="src" style="grid-column: 2">Energy industry · SEO</span>
+    <span class="src" style="grid-column: 3">Food delivery · Google Ads</span>
+
+    <span class="num" style="grid-column: 1">167</span>
+    <span class="num" style="grid-column: 2">x12</span>
+    <span class="num" style="grid-column: 3"><span class="small">$</span>4.9</span>
+
+    <span class="lbl" style="grid-column: 1">applications for the second month — outperforming plan x67%</span>
+    <span class="lbl" style="grid-column: 2">growth of keywords ranking in Google TOP-10</span>
+    <span class="lbl" style="grid-column: 3">cost per order across first month, 337 orders total</span>
+  </div>
+</body>
+</html>

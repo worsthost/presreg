@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>RegisTeam — Service Card</title>
+<link rel="stylesheet" href="../colors_and_type.css" />
+<style>
+  body { margin: 0; padding: 22px 26px; background: var(--bg-2); font-family: var(--font-sans); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .svc { position: relative; background: var(--rt-white); border: 1px solid var(--border-default); border-radius: 16px; padding: 22px 24px 24px; box-shadow: var(--shadow-md); overflow: hidden; }
+  .svc::before { content: ""; position: absolute; right: -24px; top: -24px; width: 96px; height: 96px; background: var(--rt-blue-50); border-radius: 50%; z-index: 0; }
+  .figure { position: absolute; right: 14px; top: 14px; width: 44px; height: 44px; opacity: 0.95; z-index: 1; }
+  .figure img { width: 100%; height: 100%; object-fit: contain; }
+  .num { font-size: 14px; font-weight: 700; color: var(--rt-blue-500); position: relative; z-index: 2; }
+  .ttl { margin-top: 4px; padding-right: 68px; font-size: 20px; font-weight: 700; color: var(--fg-1); position: relative; z-index: 2; line-height: 1.25; }
+  .desc { margin-top: 10px; font-size: 13px; color: var(--fg-2); line-height: 1.55; position: relative; z-index: 2; }
+  .meta { margin-top: 14px; display: flex; align-items: flex-end; justify-content: space-between; padding-top: 14px; border-top: 1px dashed var(--border-default); position: relative; z-index: 2; }
+  .price { font-size: 12px; color: var(--fg-3); }
+  .price b { display: block; color: var(--fg-1); font-size: 18px; font-weight: 700; margin-top: 2px; }
+  .quote { background: var(--rt-blue-500); color: #fff; border: 0; padding: 8px 14px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="svc">
+      <div class="figure"><img src="https://registeam.net/wp-content/themes/registeam/images/figures/gear-blue.svg" /></div>
+      <div class="num">01</div>
+      <div class="ttl">SEO promotion</div>
+      <div class="desc">We examine the website, address technical issues, and promote with a verified list of benchmark requests.</div>
+      <div class="meta"><div class="price">Price from<b>$900</b></div><button class="quote">Get a quote</button></div>
+    </div>
+    <div class="svc">
+      <div class="figure"><img src="https://registeam.net/wp-content/themes/registeam/images/figures/dollar.svg" /></div>
+      <div class="num">02</div>
+      <div class="ttl">Search Engine Advertising</div>
+      <div class="desc">Keywords, analytics setup, fine-tuned campaigns and reporting. Target visitors who buy.</div>
+      <div class="meta"><div class="price">Agency from<b>$500</b></div><button class="quote">Get a quote</button></div>
+    </div>
+  </div>
+</body>
+</html>

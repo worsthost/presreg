@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>RegisTeam V2 — Marketing site (modern)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="../../colors_and_type.css" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; background: #fff; }
+  .rt-v2 { color: var(--fg-1); }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+
+  /* ---- Header ---- */
+  .header { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-default); }
+  .header-row { display: flex; align-items: center; gap: 28px; padding: 16px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .brand img.logo { height: 30px; display: block; }
+  .nav { display: flex; gap: 22px; flex: 1; }
+  .nav a { font-size: 14px; font-weight: 500; color: var(--ink-500); text-decoration: none; transition: color 150ms ease; }
+  .nav a:hover, .nav a.active { color: var(--ink-800); }
+  .header-cta { display: flex; gap: 10px; align-items: center; }
+  .phone { font-family: var(--font-mono); font-size: 12px; color: var(--ink-500); letter-spacing: 0.04em; }
+
+  /* ---- Hero ---- */
+  .hero { padding: 56px 0 64px; position: relative; overflow: hidden; }
+  .hero::before { /* sparse dot-grid backdrop, upper right */
+    content: ""; position: absolute; top: 80px; right: -40px; width: 380px; height: 380px;
+    background-image: radial-gradient(circle, var(--ink-200) 1px, transparent 1.5px);
+    background-size: 22px 22px;
+    mask-image: radial-gradient(circle at 70% 30%, #000 0%, transparent 65%);
+    -webkit-mask-image: radial-gradient(circle at 70% 30%, #000 0%, transparent 65%);
+    opacity: 0.55;
+    pointer-events: none;
+  }
+  .hero .accent-rh { position: absolute; pointer-events: none; }
+  .hero .accent-rh.a { top: 64px; right: 10%; width: 16px; height: 16px; background: var(--coral-500); transform: rotate(45deg); border-radius: 2px; }
+  .hero .accent-rh.b { top: 130px; right: 6%; width: 10px; height: 10px; background: transparent; border: 1.5px solid var(--elec-500); transform: rotate(45deg); }
+  .hero .accent-rh.c { top: 100px; right: 16%; width: 6px; height: 6px; background: var(--ink-800); border-radius: 50%; }
+  .hero .meta-line { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-400); }
+  .hero h1 {
+    font-family: var(--font-display); font-weight: 800; font-size: clamp(64px, 10vw, 144px); line-height: 0.92; letter-spacing: -0.055em;
+    color: var(--ink-800); margin: 24px 0 0;
+  }
+  .hero h1 .ital { font-style: italic; font-weight: 700; color: var(--coral-500); }
+  .hero h1 .strk { background: var(--ink-800); color: #fff; padding: 0 18px; border-radius: 18px; display: inline-block; }
+  .hero .sub { margin-top: 36px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 60px; align-items: end; }
+  .hero .lede { font-size: 18px; line-height: 1.55; color: var(--ink-500); max-width: 500px; }
+  .hero .ctas { display: flex; gap: 12px; justify-content: flex-end; align-items: center; flex-wrap: wrap; }
+  .hero .stat-strip { margin-top: 56px; padding-top: 26px; border-top: 1px solid var(--border-default); display: flex; gap: 14px; align-items: baseline; flex-wrap: wrap; }
+  .hero .stat-strip .item { display: flex; align-items: baseline; gap: 8px; }
+  .hero .stat-strip .v { font-family: var(--font-display); font-weight: 700; font-size: 28px; color: var(--ink-800); letter-spacing: -0.03em; }
+  .hero .stat-strip .l { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-400); }
+  .hero .stat-strip .sep { color: var(--ink-200); padding: 0 6px; }
+  .arr { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 9999px; background: rgba(255,255,255,0.18); }
+  .m-btn--ghost .arr { background: rgba(14,20,40,0.06); }
+  .m-btn--inverted .arr { background: rgba(14,20,40,0.08); }
+
+  /* ---- Section header ---- */
+  .sec-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 36px; }
+  .sec-head h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(36px, 4.6vw, 60px); line-height: 1.02; letter-spacing: -0.04em; margin: 12px 0 0; max-width: 720px; color: var(--ink-800); }
+  .sec-head .ix { font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-400); }
+  .sec-head .right { font-size: 15px; color: var(--ink-500); max-width: 320px; line-height: 1.55; }
+
+  /* ---- Services ---- */
+  .services { padding: 80px 0; }
+  .svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .svc { position: relative; background: #fff; border: 1px solid rgba(14,20,40,0.06); border-radius: 18px; padding: 24px 24px 24px; display: flex; flex-direction: column; gap: 16px; min-height: 250px; transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease; cursor: pointer; }
+  .svc:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(14,20,40,0.12); border-color: rgba(14,20,40,0.10); }
+  .svc .row1 { display: flex; align-items: center; justify-content: space-between; }
+  .svc .ix { font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0.06em; color: var(--ink-400); }
+  .svc .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--coral-500); display: inline-block; }
+  .svc .dot.b { background: var(--elec-500); }
+  .svc .dot.k { background: var(--ink-800); }
+  .svc .dot.s { background: var(--sand-200); }
+  .svc .ttl { font-family: var(--font-display); font-weight: 700; font-size: 26px; line-height: 1.08; letter-spacing: -0.025em; color: var(--ink-800); }
+  .svc .desc { font-size: 14px; line-height: 1.55; color: var(--ink-500); }
+  .svc .foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; padding-top: 16px; border-top: 1px solid rgba(14,20,40,0.06); }
+  .svc .price { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-400); }
+  .svc .price b { display: block; margin-top: 4px; font-family: var(--font-display); font-size: 24px; font-weight: 700; color: var(--ink-800); letter-spacing: -0.02em; text-transform: none; }
+  .svc .arrow { width: 40px; height: 40px; border-radius: 9999px; background: var(--ink-800); color: #fff; display: inline-flex; align-items: center; justify-content: center; transition: background 180ms ease, transform 180ms ease; }
+  .svc:hover .arrow { background: var(--coral-500); transform: translate(3px,-3px); }
+
+  /* ---- Stat band ---- */
+  .stats { background: var(--sand-100); padding: 70px 0 60px; position: relative; overflow: hidden; }
+  .stats::before {
+    content: ""; position: absolute; inset: 0;
+    background-image: radial-gradient(circle, rgba(14,20,40,0.10) 1px, transparent 1.5px);
+    background-size: 24px 24px;
+    mask-image: linear-gradient(180deg, transparent 0%, #000 30%, #000 70%, transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 30%, #000 70%, transparent 100%);
+    opacity: 0.35; pointer-events: none;
+  }
+  .stats > .wrap { position: relative; z-index: 2; }
+  .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: auto auto auto; column-gap: 32px; row-gap: 14px; align-items: end; }
+  .stat-grid .eye { grid-row: 1; font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-400); }
+  .stat-grid .num { grid-row: 2; font-family: var(--font-display); font-weight: 800; font-size: clamp(72px, 8vw, 120px); line-height: 0.88; letter-spacing: -0.045em; color: var(--ink-800); font-variant-numeric: tabular-nums; }
+  .stat-grid .num.c { color: var(--coral-500); }
+  .stat-grid .num.e { color: var(--elec-500); }
+  .stat-grid .lbl { grid-row: 3; font-size: 14px; line-height: 1.4; color: var(--ink-500); max-width: 220px; }
+
+  /* ---- Case studies ---- */
+  .cases { padding: 90px 0; background: #fff; }
+  .case-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .case { position: relative; overflow: hidden; border-radius: 20px; border: 1px solid rgba(14,20,40,0.08); background: #fff; transition: transform 220ms ease, box-shadow 220ms ease; }
+  .case:hover { transform: translateY(-3px); box-shadow: 0 24px 50px rgba(14,20,40,0.12); }
+  .case .img { aspect-ratio: 16 / 7; background-size: cover; background-position: center; position: relative; }
+  .case .img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(14,20,40,0.45)); }
+  .case .img .tag { position: absolute; top: 14px; left: 14px; padding: 6px 12px; border-radius: 9999px; background: rgba(255,255,255,0.92); font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-800); z-index: 2; }
+  .case .img .pick { position: absolute; bottom: 14px; left: 14px; right: 14px; color: #fff; font-family: var(--font-display); font-weight: 700; font-size: 22px; letter-spacing: -0.02em; line-height: 1.15; z-index: 2; }
+  .case .body { padding: 20px 22px 22px; }
+  .case .stats-row { display: flex; gap: 24px; }
+  .case .stats-row .item .v { font-family: var(--font-display); font-weight: 700; font-size: 32px; color: var(--coral-500); letter-spacing: -0.03em; line-height: 1; }
+  .case .stats-row .item.b .v { color: var(--elec-500); }
+  .case .stats-row .item.k .v { color: var(--ink-800); }
+  .case .stats-row .item .l { margin-top: 4px; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-400); }
+  .case .desc { margin-top: 14px; font-size: 13.5px; line-height: 1.55; color: var(--ink-500); }
+
+  /* ---- Team ---- */
+  .team { padding: 90px 0; background: var(--sand-100); }
+  .team-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  .person { background: #fff; border-radius: 16px; overflow: hidden; border: 1px solid rgba(14,20,40,0.06); transition: transform 200ms ease; }
+  .person:hover { transform: translateY(-3px); }
+  .person .photo { aspect-ratio: 1 / 1; background-size: cover; background-position: center top; }
+  .person .cap { padding: 14px 14px 16px; }
+  .person .name { font-family: var(--font-display); font-weight: 600; font-size: 14px; color: var(--ink-800); letter-spacing: -0.01em; }
+  .person .role { margin-top: 4px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.05em; color: var(--ink-400); text-transform: uppercase; line-height: 1.4; }
+
+  /* ---- Dark CTA ---- */
+  .cta-dark { padding: 90px 0; background: var(--ink-900); color: #fff; position: relative; overflow: hidden; }
+  .cta-dark::before {
+    content: ""; position: absolute; inset: 0;
+    background:
+      radial-gradient(50% 60% at 80% 90%, rgba(42,75,240,0.42), transparent 60%),
+      radial-gradient(35% 50% at 5% 10%, rgba(255,61,78,0.18), transparent 60%);
+    pointer-events: none;
+  }
+  .cta-dark .grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: end; }
+  .cta-dark h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(48px, 6vw, 88px); line-height: 0.96; letter-spacing: -0.045em; margin: 18px 0 0; max-width: 600px; }
+  .cta-dark h2 .acc { color: var(--coral-500); }
+  .cta-dark .ix { font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+  .cta-dark .form { background: #fff; color: var(--ink-800); border-radius: 20px; padding: 24px; box-shadow: 0 40px 80px rgba(0,0,0,0.40); }
+  .cta-dark .form h3 { margin: 0 0 14px; font-family: var(--font-display); font-weight: 700; font-size: 22px; letter-spacing: -0.02em; }
+  .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field .lbl { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-400); }
+  .field input, .field textarea { font-family: var(--font-sans); font-size: 14px; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(14,20,40,0.12); background: #fff; color: var(--ink-800); outline: 0; }
+  .field input:focus, .field textarea:focus { border-color: var(--elec-500); box-shadow: 0 0 0 3px rgba(42,75,240,0.16); }
+  .cta-dark .form .submit { margin-top: 14px; display: flex; gap: 10px; align-items: center; justify-content: space-between; }
+  .cta-dark .form .legal { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.05em; color: var(--ink-400); }
+  .cta-dark .badges { margin-top: 38px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,0.10); display: flex; gap: 28px; align-items: center; flex-wrap: wrap; position: relative; z-index: 2; }
+  .cta-dark .badges span { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.45); }
+  .cta-dark .badges img { height: 38px; filter: brightness(0) invert(1); opacity: 0.78; }
+
+  /* ---- Footer ---- */
+  footer { background: #fff; padding: 60px 0 32px; border-top: 1px solid var(--border-default); }
+  .foot-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 40px; }
+  .foot-grid h4 { font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-400); margin: 0 0 14px; }
+  .foot-grid a { display: block; margin-top: 10px; font-size: 14px; color: var(--ink-500); text-decoration: none; transition: color 150ms ease; }
+  .foot-grid a:hover { color: var(--ink-800); }
+  .foot-grid .brand .word { font-size: 24px; }
+  .foot-grid p { color: var(--ink-500); font-size: 14px; line-height: 1.55; max-width: 320px; margin: 14px 0 0; }
+  .foot-bot { margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--border-default); display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-400); flex-wrap: wrap; gap: 12px; }
+
+  @media (max-width: 900px) {
+    .hero .sub { grid-template-columns: 1fr; }
+    .hero .ctas { justify-content: flex-start; }
+    .svc-grid { grid-template-columns: 1fr 1fr; }
+    .stat-grid { grid-template-columns: 1fr 1fr; }
+    .case-grid { grid-template-columns: 1fr; }
+    .team-grid { grid-template-columns: repeat(3, 1fr); }
+    .cta-dark .grid { grid-template-columns: 1fr; }
+    .foot-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body class="rt-v2">
+
+<header class="header">
+  <div class="wrap header-row">
+    <a class="brand" href="#">
+      <img class="logo" src="https://registeam.net/wp-content/uploads/2020/11/logo.svg" alt="RegisTeam" />
+    </a>
+    <nav class="nav">
+      <a class="active">Services</a>
+      <a>SEO</a>
+      <a>Paid Ads</a>
+      <a>ZohoCRM</a>
+      <a>Cases</a>
+      <a>Blog</a>
+    </nav>
+    <span class="phone">+38 094 710 51 00</span>
+    <div class="header-cta">
+      <button class="m-btn m-btn--primary">Free audit <span class="arr">→</span></button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="meta-line"><span>→ 015 · Performance marketing</span><span>Premier Google Partner · est. 2010</span></div>
+    <span class="accent-rh a"></span>
+    <span class="accent-rh b"></span>
+    <span class="accent-rh c"></span>
+    <h1>Grow.<br/><span class="strk">Convert.</span> <span class="ital">Measurably.</span></h1>
+    <div class="sub">
+      <p class="lede">Performance marketing for SMB and B2B brands — SEO, paid search, paid social, and ZohoCRM. Strategy, budget and projected KPIs locked in <em>before</em> we ever launch a campaign.</p>
+      <div class="ctas">
+        <button class="m-btn m-btn--primary">Get a free audit <span class="arr">→</span></button>
+        <button class="m-btn m-btn--ghost">See case studies</button>
+      </div>
+    </div>
+    <div class="stat-strip">
+      <div class="item"><span class="v">3,500+</span><span class="l">campaigns</span></div><span class="sep">·</span>
+      <div class="item"><span class="v">25+</span><span class="l">countries</span></div><span class="sep">·</span>
+      <div class="item"><span class="v">15</span><span class="l">years</span></div><span class="sep">·</span>
+      <div class="item"><span class="v">40%</span><span class="l">arrive by referral</span></div><span class="sep">·</span>
+      <div class="item"><span class="v">35</span><span class="l">specialists</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="ix">→ 02 · Services</div>
+        <h2>What we do, in&nbsp;four&nbsp;moves.</h2>
+      </div>
+      <div class="right">Pick a service or combine a few. We'll prepare a customized media plan and confirm projected KPIs before kickoff.</div>
+    </div>
+    <div class="svc-grid">
+      <div class="svc">
+        <div class="row1"><span class="ix">→ 01 / SEO</span><span class="dot"></span></div>
+        <div>
+          <div class="ttl">Search engine optimization</div>
+          <div class="desc" style="margin-top: 10px;">Audit, technical fixes, and TOP-10 promotion against a verified keyword set.</div>
+        </div>
+        <div class="foot"><div class="price">From<b>$900<span style="font-weight:500; color:var(--ink-400); font-size:14px;"> /mo</span></b></div><span class="arrow">→</span></div>
+      </div>
+      <div class="svc">
+        <div class="row1"><span class="ix">→ 02 / PPC</span><span class="dot b"></span></div>
+        <div>
+          <div class="ttl">Search &amp; shopping ads</div>
+          <div class="desc" style="margin-top: 10px;">Google + Bing campaigns, conversion-optimized, weekly reporting cadence.</div>
+        </div>
+        <div class="foot"><div class="price">Agency from<b>$500</b></div><span class="arrow">→</span></div>
+      </div>
+      <div class="svc">
+        <div class="row1"><span class="ix">→ 03 / Social</span><span class="dot k"></span></div>
+        <div>
+          <div class="ttl">Paid social &amp; retargeting</div>
+          <div class="desc" style="margin-top: 10px;">Meta, TikTok and LinkedIn. Audience definition, creative briefs, retargeting funnels.</div>
+        </div>
+        <div class="foot"><div class="price">Agency from<b>$500</b></div><span class="arrow">→</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="ix">→ 03 · Results</div>
+        <h2>Numbers we&nbsp;like<br/>repeating.</h2>
+      </div>
+      <div class="right">Three case studies. Three different industries. Same playbook: lock the KPIs in writing, then beat them.</div>
+    </div>
+    <div class="stat-grid">
+      <span class="eye" style="grid-column:1">Connectic · Facebook</span>
+      <span class="eye" style="grid-column:2">Energy · SEO</span>
+      <span class="eye" style="grid-column:3">Photo retail · SEO</span>
+      <span class="eye" style="grid-column:4">Food delivery · Google Ads</span>
+
+      <span class="num c" style="grid-column:1">167</span>
+      <span class="num" style="grid-column:2">×12</span>
+      <span class="num e" style="grid-column:3">×3</span>
+      <span class="num c" style="grid-column:4">$4.9</span>
+
+      <span class="lbl" style="grid-column:1">applications in month 2 — outperforming plan by 67%</span>
+      <span class="lbl" style="grid-column:2">keywords ranking in Google TOP-10</span>
+      <span class="lbl" style="grid-column:3">organic monthly traffic, with 76 keywords in TOP-3</span>
+      <span class="lbl" style="grid-column:4">cost per order across month 1, 337 orders total</span>
+    </div>
+  </div>
+</section>
+
+<section class="cases">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="ix">→ 04 · Case studies</div>
+        <h2>The work, in detail.</h2>
+      </div>
+      <div class="right">40% of our clients come to us by recommendation of other clients. These four explain why.</div>
+    </div>
+    <div class="case-grid">
+      <article class="case">
+        <div class="img" style="background-image:url(https://registeam.net/wp-content/uploads/2020/12/office_image1_1.jpg)">
+          <span class="tag">Facebook Ads</span>
+          <div class="pick">Outsourcing call center · Connectic</div>
+        </div>
+        <div class="body">
+          <div class="stats-row">
+            <div class="item"><div class="v">167</div><div class="l">applications / mo 2</div></div>
+            <div class="item b"><div class="v">×67%</div><div class="l">over plan</div></div>
+            <div class="item k"><div class="v">$9</div><div class="l">cost / lead</div></div>
+          </div>
+          <p class="desc">Initiate a Facebook campaign producing 100+ leads/month at a max $33 per lead. We delivered at $9.</p>
+        </div>
+      </article>
+      <article class="case">
+        <div class="img" style="background-image:url(https://registeam.net/wp-content/uploads/2021/05/lep-35.png)">
+          <span class="tag">SEO</span>
+          <div class="pick">Engineering equipment · Energy</div>
+        </div>
+        <div class="body">
+          <div class="stats-row">
+            <div class="item"><div class="v">×12</div><div class="l">keywords TOP-10</div></div>
+            <div class="item b"><div class="v">671→1,523</div><div class="l">monthly traffic</div></div>
+          </div>
+          <p class="desc">Grow keyword count in Google TOP-10 and lift organic traffic on a technically heavy B2B catalog.</p>
+        </div>
+      </article>
+      <article class="case">
+        <div class="img" style="background-image:url(https://registeam.net/wp-content/uploads/2020/12/canon-eos-r-mockup.jpg)">
+          <span class="tag">SEO</span>
+          <div class="pick">Pro photo &amp; video shop</div>
+        </div>
+        <div class="body">
+          <div class="stats-row">
+            <div class="item"><div class="v">×3</div><div class="l">monthly traffic</div></div>
+            <div class="item b"><div class="v">4→73%</div><div class="l">visibility</div></div>
+            <div class="item k"><div class="v">76</div><div class="l">in TOP-3</div></div>
+          </div>
+          <p class="desc">Raise keyword count in TOP-10 and organic search-driven sessions for a niche e-commerce catalog.</p>
+        </div>
+      </article>
+      <article class="case">
+        <div class="img" style="background-image:url(https://registeam.net/wp-content/uploads/2020/12/UMSH0987-Edit.jpg)">
+          <span class="tag">Google Ads</span>
+          <div class="pick">Food delivery</div>
+        </div>
+        <div class="body">
+          <div class="stats-row">
+            <div class="item"><div class="v">337</div><div class="l">orders / mo 1</div></div>
+            <div class="item b"><div class="v">$4.9</div><div class="l">cost / order</div></div>
+          </div>
+          <p class="desc">Hit 325 paid orders with steady CPO. We held cost per order down month-over-month.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="team">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="ix">→ 05 · The team</div>
+        <h2>Your project<br/>has a manager.</h2>
+      </div>
+      <div class="right">A personal project manager works with you directly and owns the strategy, weekly tasks and monthly results.</div>
+    </div>
+    <div class="team-grid">
+      <div class="person">
+        <div class="photo" style="background-image:url(https://registeam.net/wp-content/uploads/2021/01/gromadskiy.jpg)"></div>
+        <div class="cap"><div class="name">Maxym Hromadsky</div><div class="role">Marketing</div></div>
+      </div>
+      <div class="person">
+        <div class="photo" style="background-image:url(https://registeam.net/wp-content/uploads/2021/01/makarskiy.jpg)"></div>
+        <div class="cap"><div class="name">Oleksiy Makarsky</div><div class="role">Content</div></div>
+      </div>
+      <div class="person">
+        <div class="photo" style="background-image:url(https://registeam.net/wp-content/uploads/2024/11/yulya-bukreeva.jpg)"></div>
+        <div class="cap"><div class="name">Yulia Bukreeva</div><div class="role">SEO</div></div>
+      </div>
+      <div class="person">
+        <div class="photo" style="background-image:url(https://registeam.net/wp-content/uploads/2026/04/img_20251119_152504_375_1_.jpg-1-1.png)"></div>
+        <div class="cap"><div class="name">Kateryna Shmyhelska</div><div class="role">Project Mgmt</div></div>
+      </div>
+      <div class="person">
+        <div class="photo" style="background-image:url(https://registeam.net/wp-content/uploads/2026/04/img_6501-2-1-1.jpg)"></div>
+        <div class="cap"><div class="name">Andrii Verkeienko</div><div class="role">PPC</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-dark">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <div class="ix">→ 06 · Discuss the project</div>
+        <h2>Ready to <span class="acc">scale?</span><br/>So are we.</h2>
+        <p style="color: rgba(255,255,255,0.7); font-size: 17px; line-height: 1.55; max-width: 440px; margin: 22px 0 0;">
+          Drop your details — a project manager will email within two business days with a media plan, projected KPIs and a fixed monthly budget.
+        </p>
+        <div style="margin-top: 26px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap;">
+          <span style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.45);">Direct</span>
+          <a href="tel:+380947105100" style="font-family: var(--font-display); font-weight: 700; font-size: 22px; color: #fff; text-decoration: none; letter-spacing: -0.02em;">+38 094 710 51 00</a>
+          <span style="color: rgba(255,255,255,0.25);">·</span>
+          <a href="mailto:hello@registeam.com" style="font-size: 15px; color: rgba(255,255,255,0.7); text-decoration: none;">hello@registeam.com</a>
+        </div>
+      </div>
+      <div class="form">
+        <h3>Get a free media plan</h3>
+        <div class="field-grid">
+          <label class="field"><span class="lbl">Your name</span><input placeholder="Maria K." /></label>
+          <label class="field"><span class="lbl">Phone</span><input placeholder="+38" /></label>
+          <label class="field" style="grid-column: span 2"><span class="lbl">E-mail</span><input placeholder="hello@company.com" /></label>
+          <label class="field" style="grid-column: span 2"><span class="lbl">Comment</span><textarea rows="2" placeholder="Tell us about your project — current ads, monthly budget, geo…"></textarea></label>
+        </div>
+        <div class="submit">
+          <span class="legal">By submitting you accept the <a style="color: var(--elec-500); text-decoration: underline;">privacy policy</a>.</span>
+          <button class="m-btn m-btn--accent">Send <span class="arr">→</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="badges">
+      <span>Trusted:</span>
+      <img src="https://registeam.net/wp-content/uploads/2022/04/google-partner.png" alt="Google Partner" />
+      <img src="https://registeam.net/wp-content/uploads/2022/04/zoho-partner.png" alt="Zoho" />
+      <span style="margin-left: auto;">3,500+ campaigns since 2010</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand">
+          <img class="logo" src="https://registeam.net/wp-content/uploads/2020/11/logo.svg" alt="RegisTeam" style="filter: brightness(0.6) saturate(0.4);" />
+        </a>
+        <p>Performance digital marketing — SEO, PPC, social and ZohoCRM. Premier Google Partner since 2010.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <a>SEO</a><a>Paid Search</a><a>Paid Social</a><a>YouTube</a><a>ZohoCRM</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a>About</a><a>Cases</a><a>Reviews</a><a>Blog</a><a>Careers</a><a>Contact</a>
+      </div>
+      <div>
+        <h4>Direct</h4>
+        <a>+38 094 710 51 00</a><a>hello@registeam.com</a>
+        <div style="display: flex; gap: 14px; margin-top: 18px;">
+          <a>FB</a><a>YT</a><a>IG</a><a>LI</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <div>© 2010 — 2026 Regis Team™</div>
+      <div>Premier Google Partner · Zoho Authorized Partner</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
