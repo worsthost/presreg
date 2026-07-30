@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>RegisTeam — Badges &amp; Pills</title>
+<link rel="stylesheet" href="../colors_and_type.css" />
+<style>
+  body { margin: 0; padding: 22px 28px; background: var(--bg-1); display: flex; flex-direction: column; gap: 16px; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .tag { font-size: 11px; font-weight: 700; letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--fg-2); width: 110px; flex: 0 0 110px; }
+  .pill { font-family: var(--font-sans); font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 9999px; line-height: 1; }
+  .pill-service { background: var(--rt-blue-50); color: var(--rt-blue-700); }
+  .pill-seo { background: var(--rt-red-50); color: var(--rt-red-700); }
+  .pill-soft-grey { background: var(--rt-grey-100); color: var(--rt-grey-700); }
+  .chip { display: inline-flex; gap: 6px; align-items: center; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 600; }
+  .chip.success { background: rgba(31,161,97,0.12); color: var(--rt-success-500); }
+  .chip.warn { background: rgba(233,163,58,0.16); color: #B17319; }
+  .chip.danger { background: var(--rt-red-50); color: var(--rt-red-700); }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .ribbon { display: inline-flex; gap: 8px; align-items: center; padding: 8px 14px; background: var(--rt-navy-900); color: var(--rt-white); border-radius: 6px; font-size: 12px; font-weight: 600; }
+  .ribbon .badge { background: var(--rt-red-500); color: #fff; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="tag">Service pills</div>
+    <span class="pill pill-service">PPC</span>
+    <span class="pill pill-service">Google Ads</span>
+    <span class="pill pill-seo">SEO</span>
+    <span class="pill pill-seo">Facebook Ads</span>
+    <span class="pill pill-soft-grey">ZohoCRM</span>
+  </div>
+  <div class="row">
+    <div class="tag">Status chips</div>
+    <span class="chip success"><span class="dot"></span> Active</span>
+    <span class="chip warn"><span class="dot"></span> Review pending</span>
+    <span class="chip danger"><span class="dot"></span> Underperforming</span>
+  </div>
+  <div class="row">
+    <div class="tag">Ribbon</div>
+    <span class="ribbon"><span class="badge">New</span> 40% of clients arrive by referral</span>
+  </div>
+</body>
+</html>

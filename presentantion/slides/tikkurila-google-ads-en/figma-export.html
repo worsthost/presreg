@@ -1,0 +1,1593 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>RegisTeam — Tikkurila Google Ads · Figma export (EN)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+<style>
+/* ============================================================================
+ * RegisTeam Design System — colors & type
+ *
+ * Inferred from registeam.net (no codebase/Figma provided). Token names mirror
+ * common practice (fg, bg, brand, surface, semantic). Replace with exact values
+ * from the WordPress theme when available.
+ * ========================================================================== */
+
+/* -------- Webfont -------- */
+/* v1: Inter standing in for Roboto/Open Sans (live site).
+   v2 (modern): Inter Tight for display, JetBrains Mono for numerals/eyebrows. */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap");
+
+:root {
+  /* ============== RAW COLOR PALETTE ============== */
+
+  /* Brand */
+  --rt-blue-50:  #EAF2FE;
+  --rt-blue-100: #CCE0FC;
+  --rt-blue-200: #9EC4F8;
+  --rt-blue-300: #6BA3F2;
+  --rt-blue-400: #3F88EE;
+  --rt-blue-500: #1A73E8;   /* primary blue */
+  --rt-blue-600: #155CC0;
+  --rt-blue-700: #114B9C;
+  --rt-blue-800: #0E3B7A;
+  --rt-blue-900: #0A2A57;
+
+  --rt-red-50:   #FDECEE;
+  --rt-red-100:  #FAD0D4;
+  --rt-red-200:  #F4A2AB;
+  --rt-red-300:  #ED7280;
+  --rt-red-400:  #E94E60;
+  --rt-red-500:  #E63946;   /* accent red */
+  --rt-red-600:  #C42C38;
+  --rt-red-700:  #9D1F29;
+
+  /* Neutrals (cool grey, leans navy) */
+  --rt-white:    #FFFFFF;
+  --rt-sand-50:  #FAFBFD;
+  --rt-sand-100: #F6F7FB;   /* alt section background */
+  --rt-grey-100: #EEF1F6;
+  --rt-grey-200: #E4E7EF;   /* default border */
+  --rt-grey-300: #CFD4DE;
+  --rt-grey-400: #A8AEBB;
+  --rt-grey-500: #7B8295;
+  --rt-grey-600: #555C70;
+  --rt-grey-700: #383F52;
+  --rt-grey-800: #242B3D;
+  --rt-navy-900: #1F2A44;   /* body text */
+  --rt-navy-950: #131A2C;
+
+  /* Semantic */
+  --rt-success-500: #1FA161;
+  --rt-warning-500: #E9A33A;
+  --rt-danger-500:  #E63946;   /* === red-500 */
+  --rt-info-500:    #1A73E8;   /* === blue-500 */
+
+  /* ============== SEMANTIC TOKENS ============== */
+
+  /* Foreground */
+  --fg-1: var(--rt-navy-900);   /* primary body */
+  --fg-2: var(--rt-grey-600);   /* secondary / supporting text */
+  --fg-3: var(--rt-grey-500);   /* tertiary / meta */
+  --fg-4: var(--rt-grey-400);   /* placeholder / disabled label */
+  --fg-on-brand: var(--rt-white);
+  --fg-link: var(--rt-blue-500);
+  --fg-link-hover: var(--rt-blue-600);
+  --fg-accent: var(--rt-red-500);
+
+  /* Background */
+  --bg-1: var(--rt-white);
+  --bg-2: var(--rt-sand-100);   /* alternating section */
+  --bg-3: var(--rt-grey-100);
+  --bg-inverse: var(--rt-navy-900);
+  --bg-brand: var(--rt-blue-500);
+  --bg-brand-soft: var(--rt-blue-50);
+  --bg-accent: var(--rt-red-500);
+  --bg-accent-soft: var(--rt-red-50);
+
+  /* Surfaces / cards */
+  --surface-card: var(--rt-white);
+  --surface-card-hover: var(--rt-white);
+  --surface-overlay: rgba(20, 30, 60, 0.5);
+
+  /* Borders */
+  --border-default: var(--rt-grey-200);
+  --border-strong: var(--rt-grey-300);
+  --border-focus: var(--rt-blue-500);
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(20, 30, 60, 0.04);
+  --shadow-md: 0 1px 2px rgba(20, 30, 60, 0.04), 0 4px 12px rgba(20, 30, 60, 0.06);
+  --shadow-lg: 0 8px 24px rgba(20, 30, 60, 0.10);
+  --shadow-xl: 0 24px 48px rgba(20, 30, 60, 0.16);
+
+  /* Radii */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-pill: 9999px;
+
+  /* Spacing — 8pt grid */
+  --space-0: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 80px;
+  --space-10: 96px;
+  --space-11: 120px;
+
+  /* Type — families */
+  --font-sans: "Inter", "Roboto", "Open Sans", -apple-system, BlinkMacSystemFont,
+               "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-display: var(--font-sans);
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Type — scale (rem-equivalent in px @ 16px base) */
+  --fs-12: 12px;
+  --fs-14: 14px;
+  --fs-16: 16px;
+  --fs-18: 18px;
+  --fs-20: 20px;
+  --fs-24: 24px;
+  --fs-28: 28px;
+  --fs-32: 32px;
+  --fs-40: 40px;
+  --fs-48: 48px;
+  --fs-56: 56px;
+  --fs-72: 72px;
+  --fs-96: 96px;
+
+  /* Type — weights */
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-extrabold: 800;
+
+  /* Line heights */
+  --lh-tight: 1.1;
+  --lh-snug: 1.25;
+  --lh-normal: 1.5;
+  --lh-relaxed: 1.65;
+  --lh-loose: 1.8;
+
+  /* Letter spacing */
+  --ls-tighter: -0.02em;
+  --ls-tight: -0.01em;
+  --ls-normal: 0;
+  --ls-wide: 0.05em;
+  --ls-wider: 0.10em;
+  --ls-eyebrow: 0.12em;
+
+  /* Z-index */
+  --z-base: 0;
+  --z-figure: 1;
+  --z-content: 10;
+  --z-header: 100;
+  --z-overlay: 1000;
+  --z-modal: 1100;
+}
+
+/* ============================================================================
+ * Semantic typography classes
+ * ========================================================================== */
+
+html, body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-16);
+  line-height: var(--lh-relaxed);
+  color: var(--fg-1);
+  background: var(--bg-1);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.rt-display, h1.rt-display {
+  font-family: var(--font-display);
+  font-size: var(--fs-72);
+  font-weight: var(--fw-extrabold);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-tighter);
+  color: var(--fg-1);
+}
+
+.rt-h1, h1 {
+  font-size: var(--fs-48);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-tight);
+  color: var(--fg-1);
+}
+
+.rt-h2, h2 {
+  font-size: var(--fs-32);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--ls-tight);
+  color: var(--fg-1);
+}
+
+.rt-h3, h3 {
+  font-size: var(--fs-24);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-snug);
+  color: var(--fg-1);
+}
+
+.rt-h4, h4 {
+  font-size: var(--fs-20);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-snug);
+  color: var(--fg-1);
+}
+
+.rt-eyebrow {
+  font-size: var(--fs-12);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  color: var(--fg-2);
+}
+
+.rt-body, p {
+  font-size: var(--fs-16);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-relaxed);
+  color: var(--fg-1);
+}
+
+.rt-body-lg {
+  font-size: var(--fs-18);
+  line-height: var(--lh-relaxed);
+}
+
+.rt-body-sm {
+  font-size: var(--fs-14);
+  line-height: var(--lh-normal);
+  color: var(--fg-2);
+}
+
+.rt-caption {
+  font-size: var(--fs-12);
+  line-height: var(--lh-normal);
+  color: var(--fg-3);
+}
+
+.rt-stat {
+  font-size: var(--fs-72);
+  font-weight: var(--fw-bold);
+  line-height: 1;
+  letter-spacing: var(--ls-tight);
+  color: var(--fg-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.rt-stat-label {
+  font-size: var(--fs-14);
+  line-height: var(--lh-snug);
+  color: var(--fg-2);
+}
+
+code, .rt-mono {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  background: var(--bg-3);
+  padding: 2px 6px;
+  border-radius: var(--radius-xs);
+}
+
+a, .rt-link {
+  color: var(--fg-link);
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+a:hover, .rt-link:hover {
+  color: var(--fg-link-hover);
+  text-decoration: underline;
+}
+
+::selection { background: var(--rt-blue-100); color: var(--rt-navy-900); }
+
+/* ============================================================================
+ * V2 — MODERN TOKEN BRANCH
+ * Coexists with v1 tokens. Use the `.rt-v2` scope (or set tokens at :root) to
+ * opt in. Brand DNA preserved (blue + red) but pushed forward: deeper ink
+ * primary, brighter electric blue, saturated coral-red, warm sand surface,
+ * Inter Tight display + mono numerals, oversized stat treatment.
+ * ========================================================================== */
+
+:root, .rt-v2 {
+  /* ---- Modern palette ---- */
+  --ink-50:  #F4F6FB;
+  --ink-100: #E5E9F1;
+  --ink-200: #C8CFDD;
+  --ink-300: #97A0B5;
+  --ink-400: #5F6A82;
+  --ink-500: #353F55;
+  --ink-600: #1F2740;
+  --ink-700: #141A2E;
+  --ink-800: #0E1428;   /* primary text on light */
+  --ink-900: #070B1A;
+  --ink-950: #03060F;
+
+  /* Electric blue — brighter, more saturated than v1 */
+  --elec-50:  #ECF1FF;
+  --elec-100: #D5DEFF;
+  --elec-200: #ACBCFF;
+  --elec-300: #7C92FF;
+  --elec-400: #4F68FB;
+  --elec-500: #2A4BF0;   /* primary accent */
+  --elec-600: #1E36CC;
+  --elec-700: #1729A3;
+
+  /* Coral / signal red — saturated and warm */
+  --coral-50:  #FFEDEE;
+  --coral-100: #FFD0D4;
+  --coral-200: #FFA3AC;
+  --coral-300: #FF7682;
+  --coral-400: #FF5562;
+  --coral-500: #FF3D4E;   /* accent */
+  --coral-600: #E0202F;
+  --coral-700: #B3141F;
+
+  /* Warm sand surfaces */
+  --sand-50:  #FBF8F2;
+  --sand-100: #F4EFE5;   /* alt surface */
+  --sand-150: #E9E2D3;
+  --sand-200: #DDD3BD;
+
+  /* ---- Modern semantic tokens (override v1 when .rt-v2 applied) ---- */
+}
+
+.rt-v2 {
+  /* foreground */
+  --fg-1: var(--ink-800);
+  --fg-2: var(--ink-500);
+  --fg-3: var(--ink-400);
+  --fg-4: var(--ink-300);
+  --fg-link: var(--elec-500);
+  --fg-link-hover: var(--elec-600);
+  --fg-accent: var(--coral-500);
+  --fg-on-brand: #fff;
+
+  /* background */
+  --bg-1: #FFFFFF;
+  --bg-2: var(--sand-100);
+  --bg-3: var(--ink-50);
+  --bg-inverse: var(--ink-900);
+  --bg-brand: var(--elec-500);
+  --bg-brand-soft: var(--elec-50);
+  --bg-accent: var(--coral-500);
+  --bg-accent-soft: var(--coral-50);
+
+  /* surfaces */
+  --surface-card: #FFFFFF;
+
+  /* borders */
+  --border-default: rgba(14, 20, 40, 0.10);
+  --border-strong: rgba(14, 20, 40, 0.18);
+  --border-focus: var(--elec-500);
+
+  /* shadow — slightly more present but still cool */
+  --shadow-sm: 0 1px 2px rgba(14, 20, 40, 0.05);
+  --shadow-md: 0 2px 4px rgba(14, 20, 40, 0.04), 0 8px 24px rgba(14, 20, 40, 0.06);
+  --shadow-lg: 0 12px 36px rgba(14, 20, 40, 0.12);
+  --shadow-xl: 0 32px 60px rgba(14, 20, 40, 0.20);
+
+  /* radius — mixed: sharp cards, pill controls */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-pill: 9999px;
+
+  /* typography — Inter Tight display + JetBrains Mono accents */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-display: "Inter Tight", "Inter", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  /* tighter letter-spacing on display */
+  --ls-display: -0.035em;
+  --ls-tight: -0.015em;
+
+  color: var(--fg-1);
+  background: var(--bg-1);
+  font-family: var(--font-sans);
+}
+
+/* Modern semantic typography classes */
+.rt-v2 .m-display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(56px, 7.5vw, 112px);
+  line-height: 0.95;
+  letter-spacing: var(--ls-display);
+  color: var(--fg-1);
+}
+.rt-v2 .m-h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(40px, 5vw, 64px);
+  line-height: 1.02;
+  letter-spacing: var(--ls-display);
+}
+.rt-v2 .m-h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(28px, 3.4vw, 44px);
+  line-height: 1.06;
+  letter-spacing: var(--ls-tight);
+}
+.rt-v2 .m-h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.rt-v2 .m-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+}
+.rt-v2 .m-stat {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(72px, 9vw, 160px);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: var(--fg-1);
+  font-variant-numeric: tabular-nums;
+}
+.rt-v2 .m-stat--accent { color: var(--coral-500); }
+.rt-v2 .m-stat--brand { color: var(--elec-500); }
+.rt-v2 .m-stat-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--fg-2);
+}
+.rt-v2 .m-body {
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--fg-2);
+}
+.rt-v2 .m-mono {
+  font-family: var(--font-mono);
+}
+
+/* Modern button — pill, larger hit, denser shadow on hover */
+.rt-v2 .m-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-sans);
+  font-size: 15px; font-weight: 600;
+  padding: 13px 22px;
+  border-radius: 9999px;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  line-height: 1;
+  transition: transform 180ms cubic-bezier(.2,.7,.3,1), background 180ms ease, color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+.rt-v2 .m-btn--primary { background: var(--ink-800); color: #fff; }
+.rt-v2 .m-btn--primary:hover { background: var(--ink-900); transform: translateY(-1px); box-shadow: 0 12px 28px rgba(14,20,40,0.25); }
+.rt-v2 .m-btn--accent { background: var(--coral-500); color: #fff; }
+.rt-v2 .m-btn--accent:hover { background: var(--coral-600); transform: translateY(-1px); box-shadow: 0 12px 28px rgba(255,61,78,0.30); }
+.rt-v2 .m-btn--electric { background: var(--elec-500); color: #fff; }
+.rt-v2 .m-btn--electric:hover { background: var(--elec-600); transform: translateY(-1px); box-shadow: 0 12px 28px rgba(42,75,240,0.30); }
+.rt-v2 .m-btn--ghost { background: transparent; color: var(--fg-1); border-color: var(--border-strong); }
+.rt-v2 .m-btn--ghost:hover { background: var(--ink-800); color: #fff; border-color: var(--ink-800); }
+.rt-v2 .m-btn--inverted { background: #fff; color: var(--ink-800); }
+.rt-v2 .m-btn--inverted:hover { background: var(--sand-100); }
+
+/* Sharp icon-only button */
+.rt-v2 .m-icon-btn {
+  width: 44px; height: 44px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 9999px;
+  background: var(--ink-800); color: #fff; border: 0; cursor: pointer;
+  transition: transform 180ms ease, background 180ms ease;
+}
+.rt-v2 .m-icon-btn:hover { background: var(--ink-900); transform: translateY(-1px); }
+
+
+/* ====================== deck scaffold (deck.css) ====================== */
+/* ============================================================================
+ * RegisTeam — Commercial Proposal deck
+ * Shared layout system. Every slide = fixed header / flexible body / footer,
+ * so content can never "float" or overflow the 1080px canvas.
+ * ========================================================================== */
+
+
+
+.frame {
+  width: 1920px; height: 1080px;
+  position: relative; overflow: hidden;
+  font-family: var(--font-sans);
+  color: var(--ink-800);
+  background: #fff;
+  box-sizing: border-box;
+}
+
+/* ---- 3-zone scaffold ---- */
+.pad { position: absolute; inset: 0; padding: 70px 100px 64px; display: flex; flex-direction: column; box-sizing: border-box; z-index: 3; }
+.pad.tight { padding: 70px 90px 60px; }
+
+.shead { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; }
+.shead .kl, .shead .kr { font-family: var(--font-mono); font-size: 19px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; }
+.shead .kl { color: var(--ink-800); }
+.shead .kr { color: var(--ink-400); }
+
+.sbody { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
+.sbody.top { justify-content: flex-start; }
+
+.sfoot { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding-top: 24px; border-top: 1.5px solid rgba(14,20,40,0.12); }
+.sfoot img { height: 25px; display: block; }
+.sfoot span { font-family: var(--font-mono); font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-400); }
+
+/* dark variants */
+.on-dark .shead .kl { color: #fff; }
+.on-dark .shead .kr { color: rgba(255,255,255,0.5); }
+.on-dark .sfoot { border-color: rgba(255,255,255,0.14); }
+.on-dark .sfoot span { color: rgba(255,255,255,0.5); }
+.on-dark .sfoot img { filter: brightness(0) invert(1); opacity: 0.72; }
+
+/* ---- type ---- */
+.eyebrow { font-family: var(--font-mono); font-size: 18px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--coral-500); margin: 0; }
+.eyebrow.muted { color: var(--ink-400); }
+.dhead { font-family: var(--font-display); margin: 0; font-weight: 800; letter-spacing: -0.04em; line-height: 0.98; color: var(--ink-800); font-size: 84px; }
+.dhead.sm { font-size: 68px; }
+.ital { font-style: italic; font-weight: 700; color: var(--coral-500); }
+.on-dark .dhead { color: #fff; }
+
+/* ---- accents (sparse, corners only) ---- */
+.gacc { position: absolute; z-index: 1; pointer-events: none; }
+.rh-c { background: var(--coral-500); border-radius: 5px; transform: rotate(45deg); }
+.rh-e { border: 3px solid var(--elec-500); border-radius: 3px; transform: rotate(45deg); }
+.dotf { position: absolute; z-index: 1; pointer-events: none; background-image: radial-gradient(circle, rgba(14,20,40,0.11) 1.5px, transparent 2px); background-size: 38px 38px; }
+.on-dark .dotf { background-image: radial-gradient(circle, rgba(255,255,255,0.15) 1.5px, transparent 2px); }
+
+/* glow for dark slides */
+.glow { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+
+/* ---- reusable bits ---- */
+.tag-pill { display: inline-flex; align-items: center; gap: 10px; padding: 11px 20px; border-radius: 9999px; background: var(--ink-800); color: #fff; font-family: var(--font-mono); font-size: 16px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; }
+.tag-pill.ghost { background: transparent; color: var(--ink-800); border: 1.5px solid rgba(14,20,40,0.2); }
+.chip { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 9999px; font-family: var(--font-mono); font-size: 15px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; }
+.dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; flex: 0 0 auto; }
+.dot.c { background: var(--coral-500); } .dot.b { background: var(--elec-500); } .dot.k { background: var(--ink-800); }
+
+
+/* ====================== per-slide styles (shared slides.css) ====================== */
+/* ============================================================================
+ * RegisTeam — Tikkurila-shop.com.ua · Google Ads proposal
+ * Per-slide styles. Builds on ../../colors_and_type.css (tokens) and
+ * ../deck.css (1920×1080 scaffold: .pad / .shead / .sbody / .sfoot, accents).
+ * Each <section> is a standalone 1920×1080 frame — one Figma frame per slide.
+ * ========================================================================== */
+
+/* ===== 1 · ОБКЛАДИНКА ===== */
+.cover { background: var(--ink-900); }
+.cover .glow { background: radial-gradient(50% 60% at 85% 95%, rgba(42,75,240,0.40), transparent 62%), radial-gradient(38% 52% at 6% 4%, rgba(255,61,78,0.18), transparent 60%); }
+.cover .pad { padding: 70px 100px 60px; }
+.cover .logo { height: 40px; filter: brightness(0) invert(1); }
+.cover .sbody { gap: 34px; justify-content: center; }
+.cover .prep { display: inline-flex; align-items: center; gap: 14px; font-family: var(--font-mono); font-size: 18px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.72); }
+.cover .prep .bar { width: 46px; height: 2px; background: var(--coral-500); }
+.cover h1 { font-family: var(--font-display); font-weight: 800; font-size: 128px; line-height: 0.92; letter-spacing: -0.05em; color: #fff; margin: 0; }
+.cover h1 .ital { color: var(--coral-500); font-style: italic; font-weight: 700; }
+
+.cover .facts { display: grid; grid-template-columns: 1.15fr 0.7fr 1.25fr 1.55fr; gap: 0; border-top: 2px solid rgba(255,255,255,0.22); margin-top: 6px; }
+.cover .fact { padding: 30px 36px 0 0; border-right: 1.5px solid rgba(255,255,255,0.14); display: flex; flex-direction: column; gap: 14px; }
+.cover .fact:last-child { border-right: 0; padding-right: 0; }
+.cover .fact .k { font-family: var(--font-mono); font-size: 15px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--coral-500); }
+.cover .fact .v { font-family: var(--font-display); font-weight: 700; font-size: 30px; line-height: 1.12; letter-spacing: -0.02em; color: #fff; }
+.cover .fact .v .sub { display: block; font-size: 19px; font-weight: 500; color: rgba(255,255,255,0.55); letter-spacing: 0; margin-top: 4px; }
+
+.cover .sfoot { border-color: rgba(255,255,255,0.14); }
+.cover .sfoot .valid { font-family: var(--font-mono); font-size: 16px; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(255,255,255,0.6); }
+.cover .sfoot .valid b { color: #fff; font-weight: 600; }
+.cover .sfoot span { color: rgba(255,255,255,0.55); }
+
+/* ===== 2 · СТРАТЕГІЯ ===== */
+.strat { background: #fff; }
+.strat .sbody { gap: 56px; }
+.strat .head .dhead { font-size: 68px; margin: 12px 0 0; }
+.strat .head .dhead .ital { color: var(--coral-500); font-style: italic; }
+
+.strat .tree { display: flex; flex-direction: column; align-items: center; }
+.strat .node { font-family: var(--font-display); font-weight: 700; font-size: 30px; letter-spacing: -0.025em; color: #fff; background: var(--ink-900); padding: 20px 44px; border-radius: 9999px; box-shadow: var(--shadow-lg); }
+
+/* connector: node → bus */
+.strat .conn { position: relative; width: 100%; height: 20px; }
+.strat .conn .vline { position: absolute; left: 50%; top: 0; width: 2px; height: 20px; background: rgba(14,20,40,0.22); transform: translateX(-1px); }
+.strat .conn .bus { position: absolute; left: 9.5%; right: 9.5%; bottom: 0; height: 2px; background: rgba(14,20,40,0.22); }
+
+.strat .cols { width: 100%; display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
+.strat .col { display: flex; flex-direction: column; align-items: stretch; }
+.strat .col .drop { width: 2px; height: 20px; background: rgba(14,20,40,0.22); margin: 0 auto; }
+
+.strat .cmp { flex: 1; background: var(--sand-50); border: 1px solid rgba(14,20,40,0.08); border-radius: 18px; padding: 26px 26px 28px; display: flex; flex-direction: column; gap: 14px; position: relative; overflow: hidden; }
+.strat .cmp .strip { position: absolute; top: 0; left: 0; right: 0; height: 6px; }
+.strat .cmp.a1 .strip { background: var(--coral-500); }
+.strat .cmp.a2 .strip { background: var(--elec-500); }
+.strat .cmp.a3 .strip { background: var(--ink-800); }
+.strat .cmp .nm { font-family: var(--font-display); font-weight: 700; font-size: 26px; line-height: 1.05; letter-spacing: -0.025em; color: var(--ink-800); margin: 8px 0 0; }
+.strat .cmp .d { font-size: 18px; line-height: 1.4; color: var(--ink-500); margin: 0; }
+
+/* ===== 3 · GOOGLE SEARCH ===== */
+.search { background: var(--sand-100); }
+.search .sbody { gap: 40px; }
+.search .head { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 70px; align-items: end; }
+.search .head .dhead { font-size: 76px; margin: 12px 0 0; }
+.search .goal { font-size: 23px; line-height: 1.5; color: var(--ink-600); margin: 0; }
+.search .goal .lab { display: inline-block; font-family: var(--font-mono); font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--coral-500); margin-right: 10px; }
+
+.search .blk-lab { font-family: var(--font-mono); font-size: 16px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-400); margin: 0 0 22px; }
+
+.search .wrap2 { display: grid; grid-template-columns: 1.18fr 1fr; gap: 64px; align-items: start; }
+
+/* categories */
+.search .cats { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 30px; }
+.search .cat { display: inline-flex; flex-direction: column; gap: 4px; padding: 14px 20px; border-radius: 16px; background: #fff; border: 1.5px solid rgba(14,20,40,0.12); font-family: var(--font-display); font-weight: 700; font-size: 21px; letter-spacing: -0.02em; color: var(--ink-800); }
+.search .cat i { font-family: var(--font-mono); font-style: normal; font-weight: 500; font-size: 13px; letter-spacing: 0.03em; text-transform: lowercase; color: var(--ink-400); }
+.search .cat.core { border-color: var(--coral-500); background: var(--coral-50); }
+.search .cat.core i { color: var(--coral-600); }
+.search .cat.int { border-color: rgba(42,75,240,0.4); }
+.search .cat.int i { color: var(--elec-600); }
+.search .cat.ctx { border-color: rgba(14,20,40,0.2); }
+
+/* cross-query formulas */
+.search .formulas { display: flex; flex-direction: column; gap: 14px; }
+.search .frm { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 18px 22px; background: #fff; border: 1px solid rgba(14,20,40,0.08); border-radius: 16px; }
+.search .frm .t { font-family: var(--font-mono); font-size: 14px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; padding: 6px 12px; border-radius: 9999px; }
+.search .frm .t.core { background: var(--coral-500); color: #fff; }
+.search .frm .t.int { background: var(--ink-800); color: #fff; }
+.search .frm .t.ctx { background: var(--elec-500); color: #fff; }
+.search .frm b { font-family: var(--font-display); font-weight: 700; font-size: 20px; color: var(--ink-300); }
+.search .frm .arr { font-family: var(--font-display); font-weight: 800; font-size: 22px; color: var(--coral-500); margin: 0 4px; }
+.search .frm .kw { font-family: var(--font-display); font-weight: 700; font-size: 21px; letter-spacing: -0.02em; color: var(--ink-800); }
+
+/* search ad mockup */
+.search .ad { background: #fff; border: 1px solid rgba(14,20,40,0.1); border-radius: 16px; padding: 24px 28px; box-shadow: var(--shadow-md); }
+.search .ad + .ad { margin-top: 18px; }
+.search .adtop { display: flex; align-items: center; gap: 8px; }
+.search .adtag { font-family: var(--font-sans); font-weight: 700; font-size: 15px; color: var(--ink-800); }
+.search .addot { color: var(--ink-300); }
+.search .adurl { font-family: var(--font-sans); font-size: 16px; color: var(--ink-500); }
+.search .adttl { display: block; font-family: var(--font-display); font-weight: 700; font-size: 27px; line-height: 1.2; letter-spacing: -0.02em; color: var(--elec-600); margin: 12px 0 10px; text-decoration: none; }
+.search .addesc { font-size: 18px; line-height: 1.5; color: var(--ink-600); margin: 0; }
+.search .adlinks { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 16px; }
+.search .adlinks span { font-size: 16px; color: var(--elec-600); }
+
+/* ============================================================================
+ * SHARED · campaign detail slides (4–7) — class `det`
+ * Mirrors the slide-3 head / goal / wrap rhythm for a consistent section.
+ * ========================================================================== */
+.det .sbody { gap: 44px; }
+.det .head { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 70px; align-items: end; }
+.det .head .dhead { font-size: 62px; margin: 12px 0 0; }
+.det .head .dhead .ital { color: var(--coral-500); font-style: italic; }
+.det .goal { font-size: 22px; line-height: 1.5; color: var(--ink-600); margin: 0; }
+.det .goal .lab { display: inline-block; font-family: var(--font-mono); font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--coral-500); margin-right: 10px; }
+.det .blk-lab { font-family: var(--font-mono); font-size: 16px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-400); margin: 0 0 22px; }
+.det .wrap2 { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+
+/* ===== 4 · PERFORMANCE MAX ===== */
+.pmax { background: #fff; }
+.pmax .assets { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 30px; }
+.pmax .asset { padding: 14px 22px; border-radius: 9999px; background: var(--sand-100); border: 1.5px solid rgba(14,20,40,0.1); font-family: var(--font-display); font-weight: 600; font-size: 21px; letter-spacing: -0.01em; color: var(--ink-800); }
+.pmax .asset.feed { background: var(--coral-50); border-color: var(--coral-500); color: var(--coral-700); }
+.pmax .aibar { display: flex; align-items: center; gap: 18px; background: var(--ink-900); border-radius: 20px; padding: 26px 30px; }
+.pmax .aibar .aidot { width: 16px; height: 16px; border-radius: 50%; background: var(--elec-400); box-shadow: 0 0 0 6px rgba(79,104,251,0.25); flex: 0 0 auto; }
+.pmax .aibar .ait { display: block; font-family: var(--font-display); font-weight: 700; font-size: 26px; letter-spacing: -0.02em; color: #fff; }
+.pmax .aibar .aid { display: block; font-size: 18px; line-height: 1.4; color: rgba(255,255,255,0.66); margin-top: 4px; }
+.pmax .nets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.pmax .net { background: var(--sand-50); border: 1px solid rgba(14,20,40,0.08); border-radius: 18px; padding: 24px 24px; display: flex; flex-direction: column; gap: 6px; }
+.pmax .net .ic { font-size: 28px; line-height: 1; margin-bottom: 6px; }
+.pmax .net .nm { font-family: var(--font-display); font-weight: 700; font-size: 24px; letter-spacing: -0.02em; color: var(--ink-800); }
+.pmax .net .d { font-size: 16px; line-height: 1.35; color: var(--ink-500); }
+
+/* ===== 5 · STANDARD SHOPPING ===== */
+.shop { background: var(--sand-100); }
+.shop .shop-wrap { grid-template-columns: 0.85fr 1.15fr; }
+.shop .flow3 { display: flex; flex-direction: column; gap: 10px; }
+.shop .fstep { display: flex; align-items: center; gap: 22px; background: #fff; border: 1px solid rgba(14,20,40,0.08); border-radius: 18px; padding: 24px 28px; }
+.shop .fstep .fn { font-family: var(--font-mono); font-weight: 600; font-size: 18px; letter-spacing: 0.06em; color: #fff; background: var(--ink-800); width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+.shop .fstep:nth-child(3) .fn { background: var(--elec-500); }
+.shop .fstep:nth-child(5) .fn { background: var(--coral-500); }
+.shop .fstep .ft { display: block; font-family: var(--font-display); font-weight: 700; font-size: 25px; letter-spacing: -0.02em; color: var(--ink-800); }
+.shop .fstep .fd { display: block; font-size: 18px; line-height: 1.4; color: var(--ink-500); margin-top: 4px; }
+.shop .fline { width: 2px; height: 20px; background: rgba(14,20,40,0.2); margin-left: 51px; }
+.shop .shelf { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.shop .prod { background: #fff; border: 1px solid rgba(14,20,40,0.1); border-radius: 18px; padding: 18px; box-shadow: var(--shadow-md); }
+.shop .prod .ph { height: 190px; border-radius: 12px; background: var(--sand-50); border: 1px solid rgba(14,20,40,0.06); display: flex; align-items: center; justify-content: center; margin-bottom: 18px; }
+.shop .can { position: relative; width: 84px; height: 100px; border-radius: 10px 10px 8px 8px; }
+.shop .can::before { content: ""; position: absolute; top: -10px; left: 12%; right: 12%; height: 14px; border-radius: 7px; background: rgba(14,20,40,0.18); }
+.shop .can::after { content: ""; position: absolute; top: -22px; left: 30%; right: 30%; height: 18px; border: 3px solid rgba(14,20,40,0.18); border-bottom: 0; border-radius: 14px 14px 0 0; }
+.shop .can.c1 { background: linear-gradient(160deg, #fff, #E7EBF3); border: 1px solid rgba(14,20,40,0.12); }
+.shop .can.c2 { background: linear-gradient(160deg, var(--elec-300), var(--elec-500)); }
+.shop .can.c3 { background: linear-gradient(160deg, var(--coral-300), var(--coral-500)); }
+.shop .prod .pt { font-family: var(--font-sans); font-weight: 500; font-size: 19px; line-height: 1.3; color: var(--ink-800); margin: 0; }
+.shop .prod .pp { font-family: var(--font-display); font-weight: 800; font-size: 30px; letter-spacing: -0.03em; color: var(--ink-800); margin: 10px 0 6px; }
+.shop .prod .ps { font-size: 15px; color: var(--ink-400); margin: 0; }
+
+/* ===== 6 · РЕМАРКЕТИНГ ===== */
+.rmkt { background: #fff; }
+.rmkt .sbody { gap: 40px; }
+.rmkt .funnel { display: flex; align-items: flex-end; gap: 28px; }
+.rmkt .stg { flex: 1; display: flex; flex-direction: column; }
+.rmkt .stg .bar { height: 300px; display: flex; align-items: flex-end; }
+.rmkt .stg .col { width: 100%; border-radius: 14px 14px 0 0; background: var(--ink-200); }
+.rmkt .stg:nth-child(1) .col { background: var(--ink-800); }
+.rmkt .stg:nth-child(2) .col { background: var(--elec-500); }
+.rmkt .stg:nth-child(3) .col { background: var(--elec-300); }
+.rmkt .stg.drop .col { background: var(--coral-500); }
+.rmkt .stg .lbl { padding-top: 20px; border-top: 1.5px solid rgba(14,20,40,0.14); margin-top: 16px; }
+.rmkt .stg .v { display: block; font-family: var(--font-display); font-weight: 800; font-size: 44px; letter-spacing: -0.04em; color: var(--ink-800); font-variant-numeric: tabular-nums; }
+.rmkt .stg.drop .v { color: var(--coral-500); }
+.rmkt .stg .t { display: block; font-size: 19px; line-height: 1.35; color: var(--ink-500); margin-top: 6px; }
+.rmkt .rebar { display: flex; align-items: center; gap: 22px; background: var(--ink-900); border-radius: 22px; padding: 28px 36px; }
+.rmkt .rebar .redot { width: 14px; height: 14px; border-radius: 50%; background: var(--coral-500); box-shadow: 0 0 0 6px rgba(255,61,78,0.22); flex: 0 0 auto; }
+.rmkt .rebar .rtt { display: block; font-family: var(--font-display); font-weight: 700; font-size: 27px; letter-spacing: -0.02em; color: #fff; }
+.rmkt .rebar .rd { display: block; font-size: 18px; color: rgba(255,255,255,0.62); margin-top: 4px; }
+.rmkt .rebar .rechips { margin-left: auto; display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; max-width: 720px; }
+.rmkt .rebar .rc { padding: 9px 16px; border-radius: 9999px; border: 1.5px solid rgba(255,255,255,0.22); font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.03em; color: rgba(255,255,255,0.86); }
+
+/* ===== 7 · VIDEO CAMPAIGN ===== */
+.video { background: var(--sand-100); }
+.video .vfmt { display: flex; flex-direction: column; gap: 14px; }
+.video .vf { position: relative; background: #fff; border: 1px solid rgba(14,20,40,0.08); border-radius: 18px; padding: 22px 26px; }
+.video .vf .nm { display: block; font-family: var(--font-display); font-weight: 700; font-size: 25px; letter-spacing: -0.02em; color: var(--ink-800); }
+.video .vf .d { display: block; font-size: 18px; line-height: 1.4; color: var(--ink-500); margin-top: 6px; padding-right: 130px; }
+.video .vf .tag { position: absolute; top: 22px; right: 24px; padding: 7px 14px; border-radius: 9999px; background: var(--sand-100); font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-500); }
+.video .player { position: relative; aspect-ratio: 16 / 9; background: var(--ink-900); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-lg); }
+.video .player .adtag { position: absolute; top: 18px; left: 18px; padding: 5px 11px; border-radius: 6px; background: rgba(255,221,51,0.92); color: #1a1a1a; font-family: var(--font-sans); font-weight: 700; font-size: 14px; z-index: 2; }
+.video .player .play { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-55%); width: 96px; height: 96px; border-radius: 50%; background: rgba(255,255,255,0.16); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 38px; }
+.video .player .overlay-bar { position: absolute; left: 18px; right: 18px; bottom: 26px; display: flex; align-items: center; gap: 16px; z-index: 2; }
+.video .player .brand { display: flex; align-items: center; gap: 12px; }
+.video .player .brand .bdot { width: 46px; height: 46px; border-radius: 10px; background: var(--coral-500); flex: 0 0 auto; }
+.video .player .brand .bn { display: block; font-family: var(--font-display); font-weight: 700; font-size: 22px; color: #fff; letter-spacing: -0.02em; }
+.video .player .brand .bd { display: block; font-size: 15px; color: rgba(255,255,255,0.6); }
+.video .player .cta { margin-left: auto; padding: 12px 22px; border-radius: 9999px; background: #fff; color: var(--ink-800); font-family: var(--font-sans); font-weight: 600; font-size: 17px; }
+.video .player .skip { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); padding: 11px 18px; background: rgba(0,0,0,0.6); color: #fff; font-family: var(--font-sans); font-size: 16px; border-radius: 4px; }
+.video .player .progress { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: rgba(255,255,255,0.25); }
+.video .player .progress::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 38%; background: var(--coral-500); }
+.video .vtarget { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.video .vtarget .vt-lab { font-family: var(--font-mono); font-size: 15px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-400); margin-right: 6px; }
+.video .vtarget .vc { padding: 9px 18px; border-radius: 9999px; background: #fff; border: 1.5px solid rgba(14,20,40,0.14); font-family: var(--font-mono); font-size: 15px; color: var(--ink-700); }
+
+/* ===== 8 · ПРОГНОЗ ===== */
+.fc { background: #fff; }
+.fc .scen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.fc .sc { position: relative; background: var(--sand-50); border: 1px solid rgba(14,20,40,0.1); border-radius: 22px; padding: 34px 34px 30px; }
+.fc .sc.feat { background: var(--ink-900); border-color: transparent; box-shadow: var(--shadow-lg); }
+.fc .sc-badge { position: absolute; top: 28px; right: 30px; padding: 7px 14px; border-radius: 9999px; background: var(--coral-500); color: #fff; font-family: var(--font-mono); font-size: 13px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+.fc .sc-h { display: flex; flex-direction: column; gap: 4px; }
+.fc .sc-n { font-family: var(--font-display); font-weight: 700; font-size: 30px; letter-spacing: -0.025em; color: var(--ink-800); }
+.fc .sc-t { font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-400); }
+.fc .sc.feat .sc-n { color: #fff; } .fc .sc.feat .sc-t { color: rgba(255,255,255,0.55); }
+.fc .sc-hero { margin: 24px 0; padding-bottom: 24px; border-bottom: 1.5px solid rgba(14,20,40,0.12); }
+.fc .sc.feat .sc-hero { border-color: rgba(255,255,255,0.16); }
+.fc .sc-hero .v { display: block; font-family: var(--font-display); font-weight: 800; font-size: 84px; line-height: 0.86; letter-spacing: -0.05em; color: var(--ink-800); font-variant-numeric: tabular-nums; }
+.fc .sc.feat .sc-hero .v { color: var(--coral-500); }
+.fc .sc-hero .l { display: block; margin-top: 10px; font-family: var(--font-mono); font-size: 15px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-400); }
+.fc .sc.feat .sc-hero .l { color: rgba(255,255,255,0.6); }
+.fc .sc-rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 13px; }
+.fc .sc-rows li { display: flex; justify-content: space-between; align-items: baseline; font-size: 18px; color: var(--ink-500); }
+.fc .sc-rows li b { font-family: var(--font-display); font-weight: 700; font-size: 20px; color: var(--ink-800); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.fc .sc.feat .sc-rows li { color: rgba(255,255,255,0.62); } .fc .sc.feat .sc-rows li b { color: #fff; }
+.fc .fc-note { margin: 26px 0 0; font-size: 16px; color: var(--ink-400); line-height: 1.45; }
+
+/* ===== 9 · ГАРАНТІЯ ===== */
+.grt { background: var(--ink-900); }
+.grt .glow { background: radial-gradient(54% 64% at 14% 8%, rgba(42,75,240,0.34), transparent 62%), radial-gradient(46% 56% at 92% 96%, rgba(255,61,78,0.22), transparent 60%); }
+.grt .sbody { justify-content: center; gap: 0; }
+.grt .badge-g { display: inline-flex; align-items: center; gap: 12px; font-family: var(--font-mono); font-size: 18px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.8); }
+.grt .badge-g .chk { width: 40px; height: 40px; border-radius: 50%; background: var(--coral-500); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; }
+.grt h2 { font-family: var(--font-display); font-weight: 800; font-size: 96px; line-height: 0.96; letter-spacing: -0.045em; color: #fff; margin: 30px 0 0; }
+.grt h2 .acc { color: var(--coral-500); font-style: italic; }
+.grt .lede { font-size: 27px; line-height: 1.5; color: rgba(255,255,255,0.74); max-width: 1180px; margin: 30px 0 0; }
+.grt .g-points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 56px; }
+.grt .gp { padding: 28px 30px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; }
+.grt .gp .n { font-family: var(--font-mono); font-size: 15px; font-weight: 600; letter-spacing: 0.08em; color: var(--coral-500); }
+.grt .gp p { font-size: 22px; line-height: 1.4; color: rgba(255,255,255,0.86); margin: 14px 0 0; }
+.grt .gp p b { color: #fff; font-weight: 700; }
+
+/* ===== 10–11 · ПАКЕТИ ===== */
+.pkg { background: var(--sand-100); }
+.pkg.feat { background: var(--ink-900); }
+.pkg .sbody { justify-content: center; }
+.pkg .pk-grid { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 80px; align-items: center; }
+.pkg .pk-id .eyebrow { color: var(--coral-500); }
+.pkg .pk-id .dhead { font-size: 88px; margin: 10px 0 0; }
+.pkg.feat .pk-id .dhead { color: #fff; }
+.pkg .pk-desc { font-size: 24px; line-height: 1.5; color: var(--ink-500); margin: 22px 0 0; max-width: 560px; }
+.pkg.feat .pk-desc { color: rgba(255,255,255,0.66); }
+.pkg .pk-price { margin-top: 40px; padding-top: 32px; border-top: 2px solid rgba(14,20,40,0.14); }
+.pkg.feat .pk-price { border-color: rgba(255,255,255,0.18); }
+.pkg .pk-price .pl { font-family: var(--font-mono); font-size: 15px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-400); }
+.pkg .pk-price .pv { display: block; font-family: var(--font-display); font-weight: 800; font-size: 84px; line-height: 0.92; letter-spacing: -0.045em; color: var(--ink-800); margin-top: 10px; }
+.pkg.feat .pk-price .pv { color: #fff; }
+.pkg .pk-price .pv .u { font-size: 30px; font-weight: 500; color: var(--ink-400); }
+.pkg .pk-price .pc { display: block; margin-top: 12px; font-size: 19px; color: var(--ink-500); }
+.pkg.feat .pk-price .pc { color: rgba(255,255,255,0.6); }
+.pkg .pk-list .blk-lab { margin-bottom: 24px; }
+.pkg.feat .pk-list .blk-lab { color: rgba(255,255,255,0.55); }
+.pkg .pk-list ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
+.pkg .pk-list li { display: flex; gap: 18px; align-items: flex-start; padding-bottom: 16px; border-bottom: 1.5px solid rgba(14,20,40,0.1); }
+.pkg .pk-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.pkg.feat .pk-list li { border-color: rgba(255,255,255,0.12); }
+.pkg .pk-list .ck { width: 34px; height: 34px; flex: 0 0 auto; border-radius: 50%; background: var(--coral-500); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 700; margin-top: 2px; }
+.pkg .pk-list li b { display: block; font-family: var(--font-display); font-weight: 700; font-size: 25px; letter-spacing: -0.02em; color: var(--ink-800); }
+.pkg.feat .pk-list li b { color: #fff; }
+.pkg .pk-list li span { display: block; font-size: 18px; line-height: 1.4; color: var(--ink-500); margin-top: 4px; }
+.pkg.feat .pk-list li span { color: rgba(255,255,255,0.6); }
+.pkg .pk-note { margin: 24px 0 0; padding-top: 20px; border-top: 1.5px solid rgba(14,20,40,0.1); font-size: 17px; line-height: 1.45; color: var(--ink-500); }
+.pkg .pk-note b { color: var(--coral-600); font-weight: 700; }
+.pkg.feat .pk-note { border-color: rgba(255,255,255,0.14); color: rgba(255,255,255,0.6); }
+.pkg.feat .pk-note b { color: var(--coral-400); }
+
+/* ===== 12 · ЕТАПИ РЕАЛІЗАЦІЇ ===== */
+.rmap { background: var(--sand-100); }
+.rmap .weeks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; position: relative; }
+.rmap .weeks::before { content: ""; position: absolute; top: 28px; left: 40px; right: 40px; height: 2px; background: repeating-linear-gradient(90deg, rgba(14,20,40,0.22) 0 8px, transparent 8px 16px); }
+.rmap .wk { position: relative; background: #fff; border: 1px solid rgba(14,20,40,0.08); border-radius: 20px; padding: 28px 28px 30px; }
+.rmap .wk-h { display: flex; flex-direction: column; gap: 4px; margin-bottom: 16px; }
+.rmap .wk-n { display: inline-flex; align-items: center; align-self: flex-start; height: 38px; padding: 0 18px; border-radius: 9999px; background: var(--ink-800); color: #fff; font-family: var(--font-mono); font-size: 15px; font-weight: 500; letter-spacing: 0.05em; }
+.rmap .wk:nth-child(2) .wk-n { background: var(--elec-500); }
+.rmap .wk:nth-child(3) .wk-n { background: var(--coral-500); }
+.rmap .wk:nth-child(4) .wk-n { background: var(--ink-900); }
+.rmap .wk-d { font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-400); padding-left: 4px; }
+.rmap .wk-t { font-family: var(--font-display); font-weight: 700; font-size: 28px; letter-spacing: -0.025em; color: var(--ink-800); margin: 0 0 16px; }
+.rmap .wk ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 11px; }
+.rmap .wk li { position: relative; padding-left: 22px; font-size: 18px; line-height: 1.35; color: var(--ink-600); }
+.rmap .wk li::before { content: ""; position: absolute; left: 0; top: 10px; width: 7px; height: 7px; border-radius: 50%; background: var(--coral-500); }
+
+/* ===== 13 · ЯК МИ ПРАЦЮЄМО ===== */
+.work { background: #fff; }
+.work .wk-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.work .wc { background: var(--sand-50); border: 1px solid rgba(14,20,40,0.08); border-radius: 20px; padding: 34px 34px 36px; display: flex; flex-direction: column; }
+.work .wc-ic { width: 60px; height: 60px; border-radius: 16px; background: #fff; border: 1px solid rgba(14,20,40,0.1); display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-display); font-weight: 800; font-size: 28px; color: var(--coral-500); margin-bottom: 22px; }
+.work .wc:nth-child(2) .wc-ic { color: var(--elec-500); }
+.work .wc:nth-child(3) .wc-ic { color: var(--ink-800); }
+.work .wc-t { font-family: var(--font-display); font-weight: 700; font-size: 28px; letter-spacing: -0.025em; color: var(--ink-800); margin: 0 0 12px; }
+.work .wc-d { font-size: 19px; line-height: 1.45; color: var(--ink-500); margin: 0; }
+.work .wc-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.work .wc-chips span { padding: 9px 16px; border-radius: 9999px; background: #fff; border: 1.5px solid rgba(14,20,40,0.14); font-family: var(--font-mono); font-size: 14px; color: var(--ink-700); }
+.work .team { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-top: 6px; padding-top: 30px; border-top: 1.5px solid rgba(14,20,40,0.12); }
+.work .team-lab { font-family: var(--font-mono); font-size: 16px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-400); margin-right: 10px; }
+.work .role { padding: 13px 24px; border-radius: 9999px; background: var(--ink-800); color: #fff; font-family: var(--font-display); font-weight: 600; font-size: 21px; letter-spacing: -0.01em; }
+.work .role:nth-child(3) { background: var(--coral-500); }
+.work .role:nth-child(5) { background: var(--elec-500); }
+
+/* ===== 14 · ДОДАТКОВІ ПОСЛУГИ ===== */
+.svc { background: var(--sand-100); }
+.svc .svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: start; }
+.svc .svc-card { background: #fff; border: 1px solid rgba(14,20,40,0.08); border-radius: 22px; padding: 34px 34px 30px; }
+.svc .svc-t { font-family: var(--font-display); font-weight: 700; font-size: 30px; letter-spacing: -0.025em; color: var(--ink-800); margin: 0 0 24px; padding-bottom: 20px; border-bottom: 2px solid rgba(14,20,40,0.12); }
+.svc .svc-rows { display: flex; flex-direction: column; gap: 20px; }
+.svc .sr { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; }
+.svc .sr b { display: block; font-family: var(--font-display); font-weight: 600; font-size: 22px; letter-spacing: -0.015em; color: var(--ink-800); }
+.svc .sr span { display: block; font-size: 17px; line-height: 1.35; color: var(--ink-500); margin-top: 4px; }
+.svc .sr .pr { flex: 0 0 auto; font-family: var(--font-display); font-weight: 800; font-size: 30px; letter-spacing: -0.03em; color: var(--coral-500); white-space: nowrap; }
+.svc .sr .pr i { font-family: var(--font-mono); font-style: normal; font-size: 15px; font-weight: 500; color: var(--ink-400); }
+
+/* ===== 15 · ПРО REGISTEAM ===== */
+.about { background: var(--ink-900); }
+.about .glow { background: radial-gradient(50% 60% at 88% 10%, rgba(42,75,240,0.34), transparent 60%), radial-gradient(40% 54% at 4% 96%, rgba(255,61,78,0.2), transparent 60%); }
+.about .sbody { justify-content: center; }
+.about .ab-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 80px; align-items: center; }
+.about .ab-left .eyebrow { color: var(--coral-500); }
+.about .ab-left h2 { font-family: var(--font-display); font-weight: 800; font-size: 72px; line-height: 0.98; letter-spacing: -0.04em; color: #fff; margin: 14px 0 0; }
+.about .ab-left h2 .acc { color: var(--coral-500); font-style: italic; }
+.about .ab-p { font-size: 22px; line-height: 1.55; color: rgba(255,255,255,0.78); margin: 26px 0 0; max-width: 760px; }
+.about .ab-p.dim { color: rgba(255,255,255,0.55); font-size: 20px; }
+.about .ab-contact { margin-top: 40px; padding-top: 30px; border-top: 1.5px solid rgba(255,255,255,0.16); display: flex; align-items: center; gap: 40px; flex-wrap: wrap; }
+.about .ac-who { display: flex; flex-direction: column; }
+.about .ac-n { font-family: var(--font-display); font-weight: 700; font-size: 26px; letter-spacing: -0.02em; color: #fff; }
+.about .ac-r { font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.05em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-top: 4px; }
+.about .ac-links { display: flex; flex-direction: column; gap: 4px; }
+.about .ac-links a, .about .ac-links span { font-size: 20px; color: rgba(255,255,255,0.8); text-decoration: none; }
+.about .ac-links a:first-child { font-family: var(--font-display); font-weight: 700; font-size: 26px; color: #fff; }
+.about .ab-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; border-top: 2px solid rgba(255,255,255,0.2); border-left: 2px solid rgba(255,255,255,0.2); }
+.about .ab-s { padding: 36px 34px; border-right: 2px solid rgba(255,255,255,0.2); border-bottom: 2px solid rgba(255,255,255,0.2); }
+.about .ab-s .v { display: block; font-family: var(--font-display); font-weight: 800; font-size: 88px; line-height: 0.86; letter-spacing: -0.05em; color: #fff; font-variant-numeric: tabular-nums; }
+.about .ab-s .v.c { color: var(--coral-500); } .about .ab-s .v.e { color: var(--elec-400); }
+.about .ab-s .l { display: block; margin-top: 16px; font-size: 18px; line-height: 1.4; color: rgba(255,255,255,0.62); }
+
+
+/* ====================== export page layout ====================== */
+
+/* ---- Figma export canvas (not part of any frame) ---- */
+html, body { margin: 0; background: #1E1E1E; }
+.page { display: flex; flex-direction: column; align-items: center; gap: 96px; padding: 96px 0 120px; }
+.frame { flex: 0 0 auto; box-shadow: 0 24px 80px rgba(0,0,0,0.4); }
+
+</style>
+</head>
+<body>
+  <div class="page">
+
+<section id="slide-01" data-name="01 · Cover" class="frame rt-v2 cover on-dark" data-label="Cover">
+    <div class="glow"></div>
+    <div class="dotf" style="top: 90px; right: -60px; width: 520px; height: 360px; mask-image: radial-gradient(circle at 80% 30%, #000, transparent 70%); -webkit-mask-image: radial-gradient(circle at 80% 30%, #000, transparent 70%);"></div>
+    <span class="gacc rh-c" style="top: 320px; right: 300px; width: 26px; height: 26px;"></span>
+    <span class="gacc rh-e" style="top: 404px; right: 232px; width: 20px; height: 20px;"></span>
+    <div class="pad">
+      <div class="shead">
+        <img class="logo" src="https://registeam.net/wp-content/uploads/2020/11/logo.svg" alt="RegisTeam" />
+        <span class="kr">Commercial proposal · 2026</span>
+      </div>
+      <div class="sbody">
+        <span class="prep"><span class="bar"></span>Prepared for Tikkurila-shop.com.ua</span>
+        <h1>The RegisTeam<br/><span class="ital">Proposal</span></h1>
+        <div class="facts">
+          <div class="fact">
+            <span class="k">→ Website</span>
+            <span class="v">tikkurila-shop.com.ua</span>
+          </div>
+          <div class="fact">
+            <span class="k">→ Budget</span>
+            <span class="v">$1,500</span>
+          </div>
+          <div class="fact">
+            <span class="k">→ Region</span>
+            <span class="v">Ukraine <span class="sub">(excluding occupied territories)</span></span>
+          </div>
+          <div class="fact">
+            <span class="k">→ Goal</span>
+            <span class="v">Increase the number of qualified leads</span>
+          </div>
+        </div>
+      </div>
+      <div class="sfoot">
+        <span class="valid">Proposal valid until <b>June 10, 2026</b></span>
+        <span>registeam.net</span>
+      </div>
+    </div>
+  </section>
+
+<section id="slide-02" data-name="02 · Strategy" class="frame rt-v2 strat" data-label="Strategy">
+    <span class="gacc rh-c" style="bottom: 150px; right: 180px; width: 22px; height: 22px;"></span>
+    <span class="gacc rh-e" style="bottom: 196px; right: 124px; width: 16px; height: 16px;"></span>
+    <div class="pad">
+      <div class="shead"><span class="kl">→ 002 / Strategy</span><span class="kr">Google Ads campaign launch</span></div>
+      <div class="sbody">
+        <div class="head">
+          <p class="eyebrow">Account architecture</p>
+          <h2 class="dhead">Google Ads<br/>launch <span class="ital">strategy</span></h2>
+        </div>
+
+        <div class="tree">
+          <div class="node">Google Ads account</div>
+          <div class="conn">
+            <span class="vline"></span>
+            <span class="bus"></span>
+          </div>
+          <div class="cols">
+            <div class="col">
+              <span class="drop"></span>
+              <div class="cmp a1">
+                <span class="strip"></span>
+                <h3 class="nm">Remarketing</h3>
+                <p class="d">Campaigns for users who visited the site</p>
+              </div>
+            </div>
+            <div class="col">
+              <span class="drop"></span>
+              <div class="cmp a2">
+                <span class="strip"></span>
+                <h3 class="nm">Google Search</h3>
+                <p class="d">Keyword-based campaigns</p>
+              </div>
+            </div>
+            <div class="col">
+              <span class="drop"></span>
+              <div class="cmp a3">
+                <span class="strip"></span>
+                <h3 class="nm">Performance Max</h3>
+                <p class="d">Asset campaigns + feed-based shopping</p>
+              </div>
+            </div>
+            <div class="col">
+              <span class="drop"></span>
+              <div class="cmp a1">
+                <span class="strip"></span>
+                <h3 class="nm">Standard Shopping</h3>
+                <p class="d">Feed-based shopping campaigns</p>
+              </div>
+            </div>
+            <div class="col">
+              <span class="drop"></span>
+              <div class="cmp a2">
+                <span class="strip"></span>
+                <h3 class="nm">Video Campaign</h3>
+                <p class="d">Video-ad-based campaigns</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="sfoot"><img src="https://registeam.net/wp-content/uploads/2020/11/logo.svg" alt="RegisTeam" /><span>02 / 15</span></div>
+    </div>
+  </section>
+
+<section id="slide-03" data-name="03 · Google Search" class="frame rt-v2 search" data-label="Google Search">
+    <span class="gacc rh-e" style="top: 90px; right: 250px; width: 20px; height: 20px;"></span>
+    <div class="pad">
+      <div class="shead"><span class="kl">→ 003 / Google Search</span><span class="kr">Search campaigns</span></div>
+      <div class="sbody">
+        <div class="head">
+          <div class="htxt">
+            <p class="eyebrow">Search campaigns</p>
+            <h2 class="dhead sm">Google Search</h2>
+          </div>
+          <p class="goal"><span class="lab">Goal</span> Attract the hottest clients via direct search queries. Campaign keywords are built using cross-queries.</p>
+        </div>
+
+        <div class="wrap2">
+          <div class="lft">
+            <p class="blk-lab">Built on this principle:</p>
+            <div class="cats">
+              <span class="cat core">Product&nbsp;/&nbsp;Service<i>paint, enamel, varnish</i></span>
+              <span class="cat core">Brands<i>tikkurila, finnish paints</i></span>
+              <span class="cat int">Transactional<i>buy, price, order</i></span>
+              <span class="cat int">Warm<i>which is better, reviews</i></span>
+              <span class="cat int">Generic<i>wall paint</i></span>
+              <span class="cat ctx">Geo<i>kyiv, ukraine, delivery</i></span>
+              <span class="cat ctx">Competitors<i>dulux, sniezka</i></span>
+            </div>
+            <div class="formulas">
+              <div class="frm">
+                <span class="t core">Transactional</span><b>×</b><span class="t core">Brand</span><b>×</b><span class="t int">Product</span>
+                <span class="arr">→</span>
+                <span class="kw">“buy tikkurila wall paint”</span>
+              </div>
+              <div class="frm">
+                <span class="t core">Brand</span><b>×</b><span class="t ctx">Geo</span>
+                <span class="arr">→</span>
+                <span class="kw">“tikkurila paint kyiv”</span>
+              </div>
+              <div class="frm">
+                <span class="t ctx">Competitors</span><b>×</b><span class="t int">Generic</span>
+                <span class="arr">→</span>
+                <span class="kw">“paint better than dulux”</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="rgt">
+            <p class="blk-lab">Example search ads:</p>
+            <div class="ad">
+              <div class="adtop"><span class="adtag">Sponsored</span><span class="addot">·</span><span class="adurl">tikkurila-shop.com.ua</span></div>
+              <a class="adttl">Tikkurila Paints — Official Store in Ukraine</a>
+              <p class="addesc">Buy original Tikkurila paints with delivery across Ukraine. Wide selection, in stock, free color consultation.</p>
+              <div class="adlinks"><span>Paint catalog</span><span>Tinting</span><span>Delivery</span><span>Contacts</span></div>
+            </div>
+            <div class="ad">
+              <div class="adtop"><span class="adtag">Sponsored</span><span class="addot">·</span><span class="adurl">tikkurila-shop.com.ua</span></div>
+              <a class="adttl">Buy Tikkurila Paint — Factory Prices</a>
+              <p class="addesc">Paints for walls, ceilings and facades. Delivery across Ukraine in 1–2 days. Order online with a discount!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="sfoot"><img src="https://registeam.net/wp-content/uploads/2020/11/logo.svg" alt="RegisTeam" /><span>03 / 15</span></div>
+    </div>
+  </section>
+
+<section id="slide-04" data-name="04 · Performance Max" class="frame rt-v2 det pmax" data-label="Performance Max">
+    <span class="gacc rh-c" style="bottom: 150px; right: 180px; width: 22px; height: 22px;"></span>
+    <div class="pad">
+      <div class="shead"><span class="kl">→ 004 / Performance Max</span><span class="kr">Maximum reach</span></div>
+      <div class="sbody">
+        <div class="head">
+          <div class="htxt">
+            <p class="eyebrow">Performance Max</p>
+            <h2 class="dhead sm">All Google networks<br/>in <span class="ital">one</span> campaign</h2>
+          </div>
+          <p class="goal"><span class="lab">Goal</span> Maximum reach across every Google product with automatic optimization for conversions. One set of assets + a product feed — Google AI does the rest.</p>
+        </div>
+
+        <div class="wrap2">
+          <div class="lft">
+            <p class="blk-lab">What goes into the campaign:</p>
+            <div class="assets">
+              <span class="asset">Headlines</span>
+              <span class="asset">Descriptions</span>
+              <span class="asset">Images</span>
+              <span class="asset">Video</span>
+              <span class="asset">Logos</span>
+              <span class="asset feed">+ Product feed</span>
+            </div>
+            <div class="aibar">
+              <span class="aidot"></span>
+              <div><span class="ait">Google AI</span><span class="aid">automatically picks the format, audience and channel for each impression</span></div>
+            </div>
+          </div>
+
+          <div class="rgt">
+            <p class="blk-lab">Where you show up:</p>
+            <div class="nets">
+              <div class="net"><span class="ic">🔎</span><span class="nm">Search</span><span class="d">text ads</span></div>
+              <div class="net"><span class="ic">▶</span><span class="nm">YouTube</span><span class="d">video & banners</span></div>
+              <div class="net"><span class="ic">▦</span><span class="nm">Display</span><span class="d">2M+ sites & apps</span></div>
+              <div class="net"><span class="ic">✉</span><span class="nm">Gmail</span><span class="d">promo inbox tab</span></div>
+              <div class="net"><span class="ic">✦</span><span class="nm">Discover</span><span class="d">recommendations feed</span></div>
+              <div class="net"><span class="ic">📍</span><span class="nm">Maps</span><span class="d">local placements</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="sfoot"><img src="https://registeam.net/wp-content/uploads/2020/11/logo.svg" alt="RegisTeam" /><span>04 / 15</span></div>
+    </div>
+  </section>
+
+<section id="slide-05" data-name="05 · Standard Shopping" class="frame rt-v2 det shop" data-label="Standard Shopping">
+    <span class="gacc rh-e" style="bottom: 150px; right: 180px; width: 20px; height: 20px;"></span>
+    <div class="pad">
+      <div class="shead"><span class="kl">→ 005 / Standard Shopping</span><span class="kr">Shopping ads</span></div>
+      <div class="sbody">
+        <div class="head">
+          <div class="htxt">
+            <p class="eyebrow">Standard Shopping</p>
+            <h2 class="dhead sm">Product, price, photo —<br/>right in <span class="ital">search</span></h2>
+          </div>
+          <p class="goal"><span class="lab">Goal</span> Show specific products with photo, price and store name for commercial queries. High purchase intent, transparent pay-per-click.</p>
+        </div>
+
+        <div class="wrap2 shop-wrap">
+          <div class="lft">
+            <p class="blk-lab">How it works:</p>
+            <div class="flow3">
+              <div class="fstep"><span class="fn">01</span><div><span class="ft">Merchant Center</span><span class="fd">upload and validate the product feed: title, price, photo, availability, GTIN</span></div></div>
+              <span class="fline"></span>
+              <div class="fstep"><span class="fn">02</span><div><span class="ft">Segmentation in Ads</span><span class="fd">split products into groups (category, brand, margin) for separate bids and control</span></div></div>
+              <span class="fline"></span>
+              <div class="fstep"><span class="fn">03</span><div><span class="ft">Shopping ads</span><span class="fd">placements in Google’s “Shopping” block</span></div></div>
+            </div>
+          </div>
+
+          <div class="rgt">
+            <p class="blk-lab">Example product ads:</p>
+            <div class="shelf">
+              <div class="prod">
+                <div class="ph"><span class="can c1"></span></div>
+                <p class="pt">Tikkurila Euro 7 — 9 L</p>
+                <p class="pp">1,290 ₴</p>
+                <p class="ps">tikkurila-shop.com.ua</p>
+              </div>
+              <div class="prod">
+                <div class="ph"><span class="can c2"></span></div>
+                <p class="pt">Tikkurila Harmony — 9 L</p>
+                <p class="pp">1,850 ₴</p>
+                <p class="ps">tikkurila-shop.com.ua</p>
+              </div>
+              <div class="prod">
+                <div class="ph"><span class="can c3"></span></div>
+                <p class="pt">Tikkurila Optiva — 9 L</p>
+                <p class="pp">1,120 ₴</p>
+                <p class="ps">tikkurila-shop.com.ua</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="sfoot"><img src="https://registeam.net/wp-content/uploads/2020/11/logo.svg" alt="RegisTeam" /><span>05 / 15</span></div>
+    </div>
+  </section>
+
+<section id="slide-06" data-name="06 · Remarketing" class="frame rt-v2 det rmkt" data-label="Remarketing">
+    <div class="pad">
+      <div class="shead"><span class="kl">→ 006 / Remarketing</span><span class="kr">Audience recovery</span></div>
+      <div class="sbody">
+        <div class="head">
+          <div class="htxt">
+            <p class="eyebrow">Remarketing</p>
+            <h2 class="dhead sm">Bring back those<br/>who <span class="ital">didn’t convert</span></h2>
+          </div>
+          <p class="goal"><span class="lab">Goal</span> Most visitors leave without converting. We segment them by behavior and bring them back with repeat touchpoints in Display and YouTube — all the way to conversion.</p>
+        </div>
+
+        <div class="funnel">
+          <div class="stg"><div class="bar"><div class="col" style="height:100%"></div></div><div class="lbl"><span class="v">100%</span><span class="t">Visited the site</span></div></div>
+          <div class="stg"><div class="bar"><div class="col" style="height:54%"></div></div><div class="lbl"><span class="v">~54%</span><span class="t">Viewed products</span></div></div>
+          <div class="stg"><div class="bar"><div class="col" style="height:26%"></div></div><div class="lbl"><span class="v">~26%</span><span class="t">Showed product interest</span></div></div>
+          <div class="stg drop"><div class="bar"><div class="col" style="height:12%"></div></div><div class="lbl"><span class="v">~4%</span><span class="t">Left a lead</span></div></div>
+        </div>
+
+        <div class="rebar">
+          <span class="redot"></span>
+          <div class="retxt"><span class="rtt">~96% who left without converting enter remarketing</span><span class="rd">repeat touchpoints bring the most interested back to conversion</span></div>
+          <div class="rechips">
+            <span class="rc">Viewed catalog</span>
+            <span class="rc">Viewed product</span>
+            <span class="rc">Started checkout</span>
+            <span class="rc">Visited contacts</span>
+          </div>
+        </div>
+      </div>
+      <div class="sfoot"><img src="https://registeam.net/wp-content/uploads/2020/11/logo.svg" alt="RegisTeam" /><span>06 / 15</span></div>
+    </div>
+  </section>
+
+<section id="slide-07" data-name="07 · Video Campaign" class="frame rt-v2 det video" data-label="Video Campaign">
+    <span class="gacc rh-c" style="bottom: 150px; left: 180px; width: 22px; height: 22px;"></span>
+    <div class="pad">
+      <div class="shead"><span class="kl">→ 007 / Video Campaign</span><span class="kr">YouTube · awareness</span></div>
+      <div class="sbody">
+        <div class="head">
+          <div class="htxt">
+            <p class="eyebrow">Video Campaign</p>
+            <h2 class="dhead sm">Video that <span class="ital">warms up</span><br/>the purchase</h2>
+          </div>
+          <p class="goal"><span class="lab">Goal</span> Grow Tikkurila brand awareness and build demand through YouTube video. We warm up the audience for search and remarketing.</p>
+        </div>
+
+        <div class="wrap2">
+          <div class="lft">
+            <p class="blk-lab">Video ad formats:</p>
+            <div class="vfmt">
+              <div class="vf"><span class="nm">In-stream (skippable)</span><span class="d">before/during video, skip after 5s</span><span class="tag">pay per view</span></div>
+              <div class="vf"><span class="nm">Bumper</span><span class="d">6 seconds, non-skippable — for reach</span><span class="tag">6 s</span></div>
+              <div class="vf"><span class="nm">In-feed</span><span class="d">in YouTube search results & recommendations</span><span class="tag">per click</span></div>
+              <div class="vf"><span class="nm">Shorts</span><span class="d">vertical video in the Shorts feed</span><span class="tag">9:16</span></div>
+            </div>
+          </div>
+
+          <div class="rgt">
+            <p class="blk-lab">Example placement:</p>
+            <div class="player">
+              <span class="adtag">Sponsored</span>
+              <span class="play">▶</span>
+              <div class="overlay-bar">
+                <div class="brand"><span class="bdot"></span><div><span class="bn">Tikkurila Shop</span><span class="bd">Official paint store</span></div></div>
+                <span class="cta">Visit site</span>
+              </div>
+              <span class="skip">Skip ad ▶</span>
+              <span class="progress"></span>
+            </div>
+            <div class="vtarget">
+              <span class="vt-lab">Targeting:</span>
+              <span class="vc">by interests</span>
+              <span class="vc">by keywords</span>
+              <span class="vc">similar audiences</span>
+              <span class="vc">remarketing</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="sfoot"><img src="https://registeam.net/wp-content/uploads/2020/11/logo.svg" alt="RegisTeam" /><span>07 / 15</span></div>
+    </div>
+  </section>
+
+<section id="slide-08" data-name="08 · Forecast" class="frame rt-v2 det fc" data-label="Forecast">
+    <div class="pad">
+      <div class="shead"><span class="kl">→ 008 / Forecast</span><span class="kr">Calculation per budget</span></div>
+      <div class="sbody">
+        <div class="head">
+          <div class="htxt">
+            <p class="eyebrow">Performance forecast</p>
+            <h2 class="dhead sm">Three scenarios for<br/><span class="ital">your budget</span></h2>
+          </div>
+          <p class="goal"><span class="lab">Budget</span> Key metrics per month at an ad budget of $1,500. The realistic scenario is our working target, reached within the first 1–2 months.</p>
+        </div>
+
+        <div class="scen">
+          <div class="sc">
+            <div class="sc-h"><span class="sc-n">Pessimistic</span><span class="sc-t">cautious start</span></div>
+            <div class="sc-hero"><span class="v">~64</span><span class="l">leads / mo</span></div>
+            <ul class="sc-rows">
+              <li><span>Ad budget</span><b>$1,500</b></li>
+              <li><span>Average CPC</span><b>$0.35</b></li>
+              <li><span>Clicks (traffic)</span><b>~4,300</b></li>
+              <li><span>Site conversion</span><b>1.5%</b></li>
+              <li><span>Cost per lead</span><b>~$23</b></li>
+            </ul>
+          </div>
+          <div class="sc feat">
+            <span class="sc-badge">Working target</span>
+            <div class="sc-h"><span class="sc-n">Realistic</span><span class="sc-t">expected result</span></div>
+            <div class="sc-hero"><span class="v">~134</span><span class="l">leads / mo</span></div>
+            <ul class="sc-rows">
+              <li><span>Ad budget</span><b>$1,500</b></li>
+              <li><span>Average CPC</span><b>$0.28</b></li>
+              <li><span>Clicks (traffic)</span><b>~5,350</b></li>
+              <li><span>Site conversion</span><b>2.5%</b></li>
+              <li><span>Cost per lead</span><b>~$11</b></li>
+            </ul>
+          </div>
+          <div class="sc">
+            <div class="sc-h"><span class="sc-n">Optimistic</span><span class="sc-t">after optimization</span></div>
+            <div class="sc-hero"><span class="v">~258</span><span class="l">leads / mo</span></div>
+            <ul class="sc-rows">
+              <li><span>Ad budget</span><b>$1,500</b></li>
+              <li><span>Average CPC</span><b>$0.22</b></li>
+              <li><span>Clicks (traffic)</span><b>~6,800</b></li>
+              <li><span>Site conversion</span><b>3.8%</b></li>
+              <li><span>Cost per lead</span><b>~$6</b></li>
+            </ul>
+          </div>
+        </div>
+        <p class="fc-note">* The forecast is approximate and depends on season, competition and site readiness. Exact targets are locked in the media plan after the audit.</p>
+      </div>
+      <div class="sfoot"><img src="https://registeam.net/wp-content/uploads/2020/11/logo.svg" alt="RegisTeam" /><span>08 / 15</span></div>
+    </div>
+  </section>
+
+<section id="slide-09" data-name="09 · Guarantee" class="frame rt-v2 grt on-dark" data-label="Guarantee">
+    <div class="glow"></div>
+    <span class="gacc rh-c" style="top: 330px; right: 300px; width: 24px; height: 24px;"></span>
+    <span class="gacc rh-e" style="top: 396px; right: 236px; width: 18px; height: 18px;"></span>
+    <div class="pad">
+      <div class="shead"><span class="kl">→ 009 / Guarantee</span><span class="kr">Accountable for results</span></div>
+      <div class="sbody">
+        <span class="badge-g"><span class="chk">✓</span> Results guarantee</span>
+        <h2>If we don’t beat what<br/>you had — <span class="acc">you don’t pay.</span></h2>
+        <p class="lede">We’re confident in our approach, so we take responsibility for the result. If within the agreed period your key metrics don’t improve over your current ones — you don’t pay for our work.</p>
+        <div class="g-points">
+          <div class="gp"><span class="n">01</span><p>We record your baseline metrics <b>before launch</b></p></div>
+          <div class="gp"><span class="n">02</span><p>We agree on a measurable target <b>in the contract</b></p></div>
+          <div class="gp"><span class="n">03</span><p>No improvement — <b>no payment</b></p></div>
+        </div>
+      </div>
+      <div class="sfoot"><img src="https://registeam.net/wp-content/uploads/2020/11/logo.svg" alt="RegisTeam" /><span>09 / 15</span></div>
+    </div>
+  </section>
+
+<section id="slide-10" data-name="10 · OneSource Package" class="frame rt-v2 pkg" data-label="OneSource Package">
+    <span class="gacc rh-c" style="bottom: 150px; right: 180px; width: 22px; height: 22px;"></span>
+    <div class="pad">
+      <div class="shead"><span class="kl">→ 010 / Package 01</span><span class="kr">OneSource</span></div>
+      <div class="sbody">
+        <div class="pk-grid">
+          <div class="pk-id">
+            <p class="eyebrow">Package 01</p>
+            <h2 class="dhead sm">OneSource</h2>
+            <p class="pk-desc">A balanced start to grow the number of leads from one key channel.</p>
+            <div class="pk-price">
+              <span class="pl">Price</span>
+              <span class="pv">$990<span class="u"> / mo</span></span>
+              <span class="pc">at an ad budget of $2,000 – $4,000</span>
+            </div>
+          </div>
+          <div class="pk-list">
+            <p class="blk-lab">What’s included:</p>
+            <ul>
+              <li><span class="ck">✓</span><div><b>Full-scale Google Ads management</b><span>Search, Performance Max, Shopping, remarketing</span></div></li>
+              <li><span class="ck">✓</span><div><b>CRO of the current site</b><span>to improve conversion on cold traffic</span></div></li>
+              <li><span class="ck">✓</span><div><b>Analytics setup</b><span>GTM, GA4 and Microsoft Clarity</span></div></li>
+              <li><span class="ck">✓</span><div><b>Meta retargeting up to 20% of budget</b><span>to nudge and bring back the audience</span></div></li>
+            </ul>
+            <p class="pk-note">Campaign types are chosen <b>per project and goals</b> — we don’t run all of them by default.</p>
+          </div>
+        </div>
+      </div>
+      <div class="sfoot"><img src="https://registeam.net/wp-content/uploads/2020/11/logo.svg" alt="RegisTeam" /><span>10 / 15</span></div>
+    </div>
+  </section>
+
+<section id="slide-11" data-name="11 · Performance+ Package" class="frame rt-v2 pkg feat on-dark" data-label="Performance+ Package">
+    <div class="glow"></div>
+    <div class="pad">
+      <div class="shead"><span class="kl">→ 011 / Package 02</span><span class="kr">Performance+</span></div>
+      <div class="sbody">
+        <div class="pk-grid">
+          <div class="pk-id">
+            <p class="eyebrow">Package 02 · Premium</p>
+            <h2 class="dhead sm">Performance+</h2>
+            <p class="pk-desc">Omnichannel growth with systematic landing-page testing for maximum conversion.</p>
+            <div class="pk-price">
+              <span class="pl">Price</span>
+              <span class="pv">on request</span>
+              <span class="pc">scoped to the project’s volume and goals</span>
+            </div>
+          </div>
+          <div class="pk-list">
+            <p class="blk-lab">What’s included:</p>
+            <ul>
+              <li><span class="ck">✓</span><div><b>Omnichannel approach (Google + Meta)</b><span>one strategy across all platforms</span></div></li>
+              <li><span class="ck">✓</span><div><b>CRO of the site and landing page</b><span>lifting conversion of existing traffic</span></div></li>
+              <li><span class="ck">✓</span><div><b>Up to 2 new landing pages / mo</b><span>to reach the highest traffic conversion</span></div></li>
+              <li><span class="ck">✓</span><div><b>Full landing build with AI tools</b><span>development and hosting on a subdomain</span></div></li>
+              <li><span class="ck">✓</span><div><b>GTM, GA4, Clarity + CRM sync</b><span>end-to-end analytics from click to deal</span></div></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="sfoot"><img src="https://registeam.net/wp-content/uploads/2020/11/logo.svg" alt="RegisTeam" /><span>11 / 15</span></div>
+    </div>
+  </section>
+
+<section id="slide-12" data-name="12 · Roadmap" class="frame rt-v2 det rmap" data-label="Roadmap">
+    <div class="pad">
+      <div class="shead"><span class="kl">→ 012 / Roadmap</span><span class="kr">All within 30 days</span></div>
+      <div class="sbody">
+        <div class="head">
+          <div class="htxt">
+            <p class="eyebrow">Roadmap</p>
+            <h2 class="dhead sm">Full launch<br/>in <span class="ital">30 days</span></h2>
+          </div>
+          <p class="goal"><span class="lab">Timeline</span> From audit to the first optimized results — every stage fits into one month. Below is an approximate week-by-week schedule.</p>
+        </div>
+
+        <div class="weeks">
+          <div class="wk">
+            <div class="wk-h"><span class="wk-n">Week 1</span><span class="wk-d">Days 1–7</span></div>
+            <p class="wk-t">Audit & foundation</p>
+            <ul>
+              <li>Audit of account, site & competitors</li>
+              <li>Access & billing setup</li>
+              <li>GTM, GA4, Clarity + goals & events</li>
+              <li>Lock baseline KPIs</li>
+            </ul>
+          </div>
+          <div class="wk">
+            <div class="wk-h"><span class="wk-n">Week 2</span><span class="wk-d">Days 8–14</span></div>
+            <p class="wk-t">Preparation</p>
+            <ul>
+              <li>Keyword research & cross-queries</li>
+              <li>Campaign structure: Search / PMax / Shopping</li>
+              <li>Product feed in Merchant Center</li>
+              <li>Creatives, banners, ad copy</li>
+              <li>Priority CRO fixes on the site</li>
+            </ul>
+          </div>
+          <div class="wk">
+            <div class="wk-h"><span class="wk-n">Week 3</span><span class="wk-d">Days 15–21</span></div>
+            <p class="wk-t">Launch</p>
+            <ul>
+              <li>Launch Search, PMax, Shopping</li>
+              <li>Start remarketing (Google + Meta)</li>
+              <li>Verify tracking & conversions</li>
+              <li>First bid adjustments</li>
+            </ul>
+          </div>
+          <div class="wk">
+            <div class="wk-h"><span class="wk-n">Week 4</span><span class="wk-d">Days 22–30</span></div>
+            <p class="wk-t">Optimization & report</p>
+            <ul>
+              <li>Optimize bids, audiences, creatives</li>
+              <li>A/B tests of ads & landings</li>
+              <li>Scale the winning combos</li>
+              <li>Detailed report + next-month plan</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="sfoot"><img src="https://registeam.net/wp-content/uploads/2020/11/logo.svg" alt="RegisTeam" /><span>12 / 15</span></div>
+    </div>
+  </section>
+
+<section id="slide-13" data-name="13 · How we work" class="frame rt-v2 det work" data-label="How we work">
+    <span class="gacc rh-e" style="bottom: 150px; right: 180px; width: 20px; height: 20px;"></span>
+    <div class="pad">
+      <div class="shead"><span class="kl">→ 013 / Support</span><span class="kr">Communication & transparency</span></div>
+      <div class="sbody">
+        <div class="head">
+          <div class="htxt">
+            <p class="eyebrow">Project support</p>
+            <h2 class="dhead sm">How we <span class="ital">work</span></h2>
+          </div>
+          <p class="goal"><span class="lab">Transparency</span> You’re always in touch with the team and see the dynamics of results — no “black boxes” and no vanished managers.</p>
+        </div>
+
+        <div class="wk-cards">
+          <div class="wc">
+            <span class="wc-ic">→</span>
+            <p class="wc-t">Dedicated manager</p>
+            <p class="wc-d">In touch via your preferred channel:</p>
+            <div class="wc-chips"><span>Phone</span><span>Email</span><span>WhatsApp</span><span>Telegram</span><span>Zoom</span></div>
+          </div>
+          <div class="wc">
+            <span class="wc-ic">◆</span>
+            <p class="wc-t">Monthly reports</p>
+            <p class="wc-d">Detailed campaign-performance reports together with recommendations for the next period.</p>
+          </div>
+          <div class="wc">
+            <span class="wc-ic">★</span>
+            <p class="wc-t">Weekly Status Report</p>
+            <p class="wc-d">A short weekly summary of campaign result dynamics — we keep a finger on the pulse.</p>
+          </div>
+        </div>
+
+        <div class="team">
+          <span class="team-lab">Your project team:</span>
+          <span class="role">Project manager</span>
+          <span class="role">PPC specialist</span>
+          <span class="role">Web analyst</span>
+          <span class="role">Designer</span>
+          <span class="role">Media planner</span>
+        </div>
+      </div>
+      <div class="sfoot"><img src="https://registeam.net/wp-content/uploads/2020/11/logo.svg" alt="RegisTeam" /><span>13 / 15</span></div>
+    </div>
+  </section>
+
+<section id="slide-14" data-name="14 · Add-on services" class="frame rt-v2 det svc" data-label="Add-on services">
+    <span class="gacc rh-c" style="bottom: 150px; right: 180px; width: 22px; height: 22px;"></span>
+    <div class="pad">
+      <div class="shead"><span class="kl">→ 014 / Add-ons</span><span class="kr">As the project needs</span></div>
+      <div class="sbody">
+        <div class="head">
+          <div class="htxt">
+            <p class="eyebrow">Additional services</p>
+            <h2 class="dhead sm">More services you<br/>might <span class="ital">need</span></h2>
+          </div>
+          <p class="goal"><span class="lab">Optional</span> Plugged in as needed, with transparent pricing. All outside the main package.</p>
+        </div>
+
+        <div class="svc-grid">
+          <div class="svc-card">
+            <p class="svc-t">Banner design</p>
+            <div class="svc-rows">
+              <div class="sr"><div><b>Unique static banner</b><span>for your brand and offer</span></div><span class="pr">$12 <i>/ pc</i></span></div>
+              <div class="sr"><div><b>Banner resize</b><span>adaptation for other formats</span></div><span class="pr">$2 <i>/ pc</i></span></div>
+            </div>
+          </div>
+          <div class="svc-card">
+            <p class="svc-t">Usability audit</p>
+            <div class="svc-rows">
+              <div class="sr"><div><b>Based on user behavior</b><span>analytics of on-site actions</span></div><span class="pr">from $200</span></div>
+              <div class="sr"><div><b>Based on competitor sites</b><span>comparison & hypotheses</span></div><span class="pr">from $680</span></div>
+            </div>
+          </div>
+          <div class="svc-card">
+            <p class="svc-t">Analytics & reports</p>
+            <div class="svc-rows">
+              <div class="sr"><div><b>Advanced Looker Studio report</b><span>a live dashboard for your KPIs</span></div><span class="pr">from $490</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="sfoot"><img src="https://registeam.net/wp-content/uploads/2020/11/logo.svg" alt="RegisTeam" /><span>14 / 15</span></div>
+    </div>
+  </section>
+
+<section id="slide-15" data-name="15 · About RegisTeam" class="frame rt-v2 about on-dark" data-label="About RegisTeam">
+    <div class="glow"></div>
+    <span class="gacc rh-c" style="top: 280px; right: 760px; width: 22px; height: 22px;"></span>
+    <div class="pad">
+      <div class="shead"><span class="kl">→ 015 / About us</span><span class="kr">PPC &amp; SEO · 12 years</span></div>
+      <div class="sbody">
+        <div class="ab-grid">
+          <div class="ab-left">
+            <p class="eyebrow">About RegisTeam</p>
+            <h2>We work where others<br/><span class="acc">fall short.</span></h2>
+            <p class="ab-p">For 12 years we’ve specialized in PPC and SEO, without spreading thin. Clients come to us when ads run at a loss and the site gets no traffic.</p>
+            <p class="ab-p dim">We deliver results where ordinary PPC and SEO specialists fall short — because we build strategy around the unique characteristics and business processes of each partner.</p>
+            <div class="ab-contact">
+              <div class="ac-who"><span class="ac-n">Serhii Karabash</span><span class="ac-r">Business Development Department</span></div>
+              <div class="ac-links"><a href="tel:+77008369842">+7 (700) 836 98 42</a><a href="mailto:ksg@registeam.com">ksg@registeam.com</a><span>blog.registeam.com</span></div>
+            </div>
+          </div>
+          <div class="ab-stats">
+            <div class="ab-s"><span class="v">12</span><span class="l">years of experience in digital marketing</span></div>
+            <div class="ab-s"><span class="v c">30+</span><span class="l">employees in the company</span></div>
+            <div class="ab-s"><span class="v e">15+</span><span class="l">certified specialists</span></div>
+            <div class="ab-s"><span class="v">2</span><span class="l">core areas of expertise: Google Ads & Meta Ads</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="sfoot"><img src="https://registeam.net/wp-content/uploads/2020/11/logo.svg" alt="RegisTeam" /><span>15 / 15</span></div>
+    </div>
+  </section>
+
+  </div>
+</body>
+</html>

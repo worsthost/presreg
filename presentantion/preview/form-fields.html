@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>RegisTeam — Form fields</title>
+<link rel="stylesheet" href="../colors_and_type.css" />
+<style>
+  body { margin: 0; padding: 24px 28px; background: #fff; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 22px; max-width: 620px; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .lbl { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-400); }
+  .lbl .req { color: var(--coral-500); margin-left: 3px; }
+  .inp { font-family: var(--font-sans); font-size: 14px; padding: 13px 14px; border-radius: 10px; border: 1px solid rgba(14,20,40,0.12); background: #fff; color: var(--ink-800); outline: 0; }
+  .inp::placeholder { color: var(--ink-300); }
+  .inp.focus { border-color: var(--elec-500); box-shadow: 0 0 0 3px rgba(42,75,240,0.18); }
+  .inp.err { border-color: var(--coral-500); box-shadow: 0 0 0 3px rgba(255,61,78,0.15); }
+  .help { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.04em; color: var(--ink-400); }
+  .help.err { color: var(--coral-600); }
+  .check { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--ink-500); }
+  .check input { margin-top: 3px; accent-color: var(--elec-500); width: 16px; height: 16px; }
+  .check a { color: var(--elec-500); text-decoration: underline; }
+</style>
+</head>
+<body class="rt-v2">
+  <div class="grid">
+    <div class="field"><label class="lbl">Your name<span class="req">*</span></label><input class="inp" placeholder="Maria K." /></div>
+    <div class="field"><label class="lbl">Phone<span class="req">*</span></label><input class="inp focus" value="+38 094 710 51 00" /></div>
+    <div class="field"><label class="lbl">E-mail<span class="req">*</span></label><input class="inp" placeholder="hello@company.com" /></div>
+    <div class="field"><label class="lbl">E-mail<span class="req">*</span></label><input class="inp err" value="not-an-email" /><span class="help err">Enter a valid e-mail address.</span></div>
+    <div class="field" style="grid-column: span 2"><label class="lbl">Comment</label><textarea class="inp" rows="2" placeholder="Tell us about your project — current ads, monthly budget, geo…"></textarea></div>
+    <label class="check" style="grid-column: span 2"><input type="checkbox" checked /> I accept the terms of the <a>privacy policy</a></label>
+  </div>
+</body>
+</html>

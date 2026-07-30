@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>RegisTeam — Eyebrows &amp; Stats</title>
+<link rel="stylesheet" href="../colors_and_type.css" />
+<style>
+  body { margin: 0; padding: 24px 28px; background: var(--bg-1); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 36px; align-items: end; }
+  .col { display: flex; flex-direction: column; gap: 6px; }
+  .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-2); }
+  .stat { font-size: 72px; font-weight: 700; line-height: 1; letter-spacing: -0.01em; color: var(--fg-accent); font-variant-numeric: tabular-nums; }
+  .stat-mid { font-size: 56px; font-weight: 700; color: var(--rt-blue-500); line-height: 1; }
+  .stat-sm { font-size: 40px; font-weight: 700; color: var(--fg-1); line-height: 1; }
+  .stat-label { font-size: 14px; color: var(--fg-2); line-height: 1.3; }
+  .label { margin-top: 16px; font-size: 11px; font-weight: 700; letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--fg-2); }
+</style>
+</head>
+<body>
+  <div class="grid">
+    <div class="col">
+      <div class="eyebrow">Customer Testimonials</div>
+      <div class="stat">1326+</div>
+      <div class="stat-label">big-time projects</div>
+    </div>
+    <div class="col">
+      <div class="eyebrow">Our Team</div>
+      <div class="stat-mid">32+</div>
+      <div class="stat-label">certificated specialists</div>
+    </div>
+    <div class="col">
+      <div class="eyebrow">Reach</div>
+      <div class="stat-sm">25+</div>
+      <div class="stat-label">countries we work with</div>
+    </div>
+  </div>
+  <div class="label">Eyebrows (ALL CAPS, +0.12em) · Stat numbers (red 500, big-and-tight)</div>
+</body>
+</html>

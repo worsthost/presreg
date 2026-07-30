@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>RegisTeam — Express audit template (slide constructor)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>deck-stage:not(:defined){visibility:hidden}</style>
+<link rel="stylesheet" href="../../colors_and_type.css?v=2" />
+<link rel="stylesheet" href="../deck.css?v=2" />
+<!-- Shared, language-agnostic audit styles (single source of truth). -->
+<link rel="stylesheet" href="../audit-template/audit.css?v=2" />
+<script src="../deck-stage.js"></script>
+<script type="application/json" id="speaker-notes">
+[
+  "Title. Express audit of the ad funnel (ads + site). Replace [placeholders]: client, date period, monthly budget.",
+  "Context. Starting point: budget, niche, geo, platforms + the client's key problem in their words.",
+  "Global assessment. Traffic light by area: Ads / Creatives / Analytics / Usability.",
+  "Audit section divider. Next — findings with screenshots, including technical issues in the account.",
+  "Layout 1 · Split (screenshot left). One big finding: screenshot + Problem/Solution.",
+  "Layout 2 · Split (screenshot right). Mirror variant for rhythm.",
+  "Layout 3 · Screen map. One screenshot + several numbered markers. Great for several account issues on one screen.",
+  "Layout 4 · Tiles. Small bugs on one slide: mini-screenshot + 2 lines.",
+  "Layout 5 · Macro focus. Dimmed screenshot + one highlighted number + shock conclusion.",
+  "Layout 6 · Screenshot + metric. A finding anchored to one big number.",
+  "Summary + calculator. Sum up the fixes and show potential on the key metric. Stress that figures are estimates — exact ones after the first test month.",
+  "Action plan. Gradation: tomorrow / in 2 weeks / in 1 month. The client sees priorities.",
+  "3-month strategy + project growth potential.",
+  "Proposal / estimate. Packages.",
+  "Next Steps. CTA: approve the plan → contract → launch + contacts.",
+  "Auditor UI-kit · 1. Markers, arrows, icons, stickers.",
+  "Auditor UI-kit · 2. Numbered markers, delta badges, statuses, highlighter, data redaction, callouts, zoom and crop."
+]
+</script>
+</head>
+<body>
+<deck-stage width="1920" height="1080">
+
+  <!-- ===== 1 · TITLE ===== -->
+  <section class="rt-v2 aud atitle on-dark" data-label="Title">
+    <div class="glow"></div>
+    <div class="dotf" style="top: 90px; right: -60px; width: 520px; height: 360px; mask-image: radial-gradient(circle at 80% 30%, #000, transparent 70%); -webkit-mask-image: radial-gradient(circle at 80% 30%, #000, transparent 70%);"></div>
+    <span class="gacc rh-c" style="top: 300px; right: 300px; width: 26px; height: 26px;"></span>
+    <span class="gacc rh-e" style="top: 384px; right: 232px; width: 20px; height: 20px;"></span>
+    <div class="pad">
+      <div class="shead">
+        <img class="logo" src="logo.svg" alt="RegisTeam" />
+        <span class="kr">Express audit · [Month 2026]</span>
+      </div>
+      <div class="sbody">
+        <span class="prep"><span class="bar"></span>Express audit · ads + site</span>
+        <h1>Express audit of the<br/>ad funnel for <span class="ital">[Name]</span></h1>
+        <div class="facts">
+          <div class="fact"><span class="k">→ Client</span><span class="v">[Company name]</span></div>
+          <div class="fact"><span class="k">→ Period</span><span class="v">[05/01 – 05/31/2026]</span></div>
+          <div class="fact"><span class="k">→ Monthly budget</span><span class="v">$[1,500] / mo</span></div>
+        </div>
+      </div>
+      <div class="sfoot">
+        <span class="valid">RegisTeam · performance marketing</span>
+        <span>registeam.net</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 2 · CONTEXT ===== -->
+  <section class="rt-v2 aud actx" data-label="Context">
+    <span class="gacc rh-c" style="bottom: 150px; right: 180px; width: 22px; height: 22px;"></span>
+    <div class="pad">
+      <div class="shead"><span class="kl">→ 002 / Context</span><span class="kr">Starting point</span></div>
+      <div class="sbody">
+        <div class="ahead">
+          <div class="htxt"><p class="eyebrow">Inputs</p><h2 class="dhead sm">Where we <span class="ital">start</span></h2></div>
+          <p class="aintro">The audit's starting point: current project conditions and the client's main pain. Everything below is editable per case.</p>
+        </div>
+        <div class="ctx-wrap">
+          <div class="ctx-facts">
+            <div class="cf"><span class="cf-k">Current budget</span><span class="cf-v">$[1,500] / mo</span></div>
+            <div class="cf"><span class="cf-k">Niche</span><span class="cf-v">[Paint &amp; decor]</span></div>
+            <div class="cf"><span class="cf-k">Geo</span><span class="cf-v">[Kazakhstan]</span></div>
+            <div class="cf"><span class="cf-k">Platforms</span><span class="cf-v">[Google Ads · Meta]</span></div>
+          </div>
+          <div class="ctx-problem">
+            <span class="cp-lab">Key problem · in the client's words</span>
+            <p class="cp-quote">“[Ads run, budget is spent, but there are almost no leads. We don't understand where the money goes or why it doesn't pay off.]”</p>
+            <span class="cp-tag">We'll verify and confirm with numbers in the audit ↓</span>
+          </div>
+        </div>
+      </div>
+      <div class="sfoot"><img src="logo.svg" alt="RegisTeam" /><span>02 / 17</span></div>
+    </div>
+  </section>
+
+  <!-- ===== 3 · GLOBAL ASSESSMENT (TRAFFIC LIGHT) ===== -->
+  <section class="rt-v2 aud adash" data-label="Global assessment">
+    <span class="gacc rh-e" style="bottom: 150px; right: 180px; width: 20px; height: 20px;"></span>
+    <div class="pad">
+      <div class="shead"><span class="kl">→ 003 / Dashboard</span><span class="kr">Status traffic light</span></div>
+      <div class="sbody">
+        <div class="ahead">
+          <div class="htxt"><p class="eyebrow">Global assessment</p><h2 class="dhead sm">The state of things <span class="ital">overall</span></h2></div>
+          <p class="aintro">A quick cut across key areas. Details and proof — in the audit block.</p>
+        </div>
+        <div class="dash">
+          <div class="gcard bad">
+            <div class="disc"><span class="ic">✕</span></div>
+            <p class="gc-name">Ads setup</p>
+            <p class="gc-status">Critical</p>
+            <p class="gc-note">No conversions, bids on autopilot, lots of junk traffic.</p>
+            <div class="sev"><span></span><span></span><span></span></div>
+          </div>
+          <div class="gcard warn">
+            <div class="disc"><span class="ic">!</span></div>
+            <p class="gc-name">Creatives / Ads</p>
+            <p class="gc-status">Needs attention</p>
+            <p class="gc-note">Weak headlines, missing extensions, few A/B tests.</p>
+            <div class="sev"><span></span><span></span><span></span></div>
+          </div>
+          <div class="gcard warn">
+            <div class="disc"><span class="ic">!</span></div>
+            <p class="gc-name">Analytics</p>
+            <p class="gc-status">Needs attention</p>
+            <p class="gc-note">GA4 present, but goals and e-commerce only partly set up.</p>
+            <div class="sev"><span></span><span></span><span></span></div>
+          </div>
+          <div class="gcard ok">
+            <div class="disc"><span class="ic">✓</span></div>
+            <p class="gc-name">Site usability</p>
+            <p class="gc-status">Acceptable</p>
+            <p class="gc-note">Base is fine, but there's room to grow conversion and speed.</p>
+            <div class="sev"><span></span><span></span><span></span></div>
+          </div>
+        </div>
+        <div class="legend"><span class="lg bad">Critical</span><span class="lg warn">Needs attention</span><span class="lg ok">Good</span></div>
+      </div>
+      <div class="sfoot"><img src="logo.svg" alt="RegisTeam" /><span>03 / 17</span></div>
+    </div>
+  </section>
+
+  <!-- ===== 4 · AUDIT SECTION DIVIDER ===== -->
+  <section class="rt-v2 aud adiv on-dark" data-label="Account audit">
+    <div class="glow"></div>
+    <span class="gacc rh-c" style="bottom: 240px; right: 360px; width: 24px; height: 24px;"></span>
+    <div class="pad">
+      <div class="shead"><span class="kl">→ Block 01</span><span class="kr">Details &amp; proof</span></div>
+      <div class="sbody">
+        <span class="big-num">01</span>
+        <h2>Account <span class="acc">audit</span></h2>
+        <p class="adiv-lead">Next — specific findings with screenshots of the ad accounts and the site, including technical issues we see in the account. Each with an explanation and a solution.</p>
+        <div class="adiv-tags"><span>Google Ads</span><span>Meta Ads</span><span>Site / Landing</span><span>Technical / Analytics</span></div>
+      </div>
+      <div class="sfoot"><img src="logo.svg" alt="RegisTeam" /><span>04 / 17</span></div>
+    </div>
+  </section>
+
+  <!-- ===== 5 · LAYOUT 1 · SPLIT (SCREENSHOT LEFT) ===== -->
+  <section class="rt-v2 aud l1" data-label="Layout 1 · Split left">
+    <div class="pad">
+      <div class="shead"><span class="kl">→ Finding 01</span><span class="kr">Layout 01 · Split — screenshot left</span></div>
+      <div class="sbody">
+        <div class="l1-grid">
+          <div class="l1-shot">
+            <div class="ph big"><div class="ph-hint"><span class="ph-ic">🖼</span>Drop a screenshot</div></div>
+            <span class="ov-circle" style="top: 30%; left: 58%;"></span>
+            <span class="ov-arrow" style="top: 20%; left: 20%;"><svg viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12 C 60 12, 70 34, 96 44"/><path d="M74 46 L100 46 L98 22"/></svg></span>
+          </div>
+          <div class="l1-text">
+            <p class="kk">Finding 01</p>
+            <h3 class="l1-h">Budget spent on irrelevant queries</h3>
+            <div class="pr-block bad"><span class="pr-lab">Problem</span><p>[37% of spend goes to broad queries with no negatives. Many impressions for “free”, “DIY”, “jobs”.]</p></div>
+            <div class="pr-block ok"><span class="pr-lab">How it should be · our solution</span><p>[Build negatives, switch to phrase/exact match, split campaigns by intent. Expected −30% junk traffic.]</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="sfoot"><img src="logo.svg" alt="RegisTeam" /><span>05 / 17</span></div>
+    </div>
+  </section>
+
+  <!-- ===== 6 · LAYOUT 2 · SPLIT (SCREENSHOT RIGHT) ===== -->
+  <section class="rt-v2 aud l1" data-label="Layout 2 · Split right">
+    <div class="pad">
+      <div class="shead"><span class="kl">→ Finding 02</span><span class="kr">Layout 02 · Split — screenshot right</span></div>
+      <div class="sbody">
+        <div class="l1-grid">
+          <div class="l1-text">
+            <p class="kk">Finding 02</p>
+            <h3 class="l1-h">Ads with no extensions or USP</h3>
+            <div class="pr-block bad"><span class="pr-lab">Problem</span><p>[One headline, no prices, callouts or sitelinks. CTR below the niche benchmark, the ad gets lost in results.]</p></div>
+            <div class="pr-block ok"><span class="pr-lab">How it should be · our solution</span><p>[15 headlines, all relevant extensions, price and benefits in the copy. Expected +CTR and lower CPC.]</p></div>
+          </div>
+          <div class="l1-shot">
+            <div class="ph big"><div class="ph-hint"><span class="ph-ic">🖼</span>Drop a screenshot</div></div>
+            <span class="ov-rect" style="top: 24%; left: 12%; width: 64%; height: 22%;"></span>
+          </div>
+        </div>
+      </div>
+      <div class="sfoot"><img src="logo.svg" alt="RegisTeam" /><span>06 / 17</span></div>
+    </div>
+  </section>
+
+  <!-- ===== 7 · LAYOUT 3 · SCREEN MAP (NUMBERED MARKERS) ===== -->
+  <section class="rt-v2 aud lmark" data-label="Layout 3 · Screen map">
+    <div class="pad">
+      <div class="shead"><span class="kl">→ Finding 03 · several issues on one screen</span><span class="kr">Layout 03 · Screen map</span></div>
+      <div class="sbody">
+        <div class="lm-grid">
+          <div class="lm-shot">
+            <div class="ph"><div class="ph-hint"><span class="ph-ic">🖼</span>Account / page screenshot</div></div>
+            <span class="pin" style="top: 18%; left: 16%;">1</span>
+            <span class="pin" style="top: 40%; left: 64%;">2</span>
+            <span class="pin" style="top: 68%; left: 30%;">3</span>
+            <span class="pin" style="top: 80%; left: 78%;">4</span>
+          </div>
+          <div class="lm-list">
+            <div class="lmi"><span class="lm-n">1</span><div><p class="lm-t">Conversions not imported</p><p class="lm-d">Optimization runs blind, with no lead data.</p></div></div>
+            <div class="lmi"><span class="lm-n">2</span><div><p class="lm-t">Auto-bidding with no caps</p><p class="lm-d">Max Clicks drains budget on expensive non-target clicks.</p></div></div>
+            <div class="lmi"><span class="lm-n">3</span><div><p class="lm-t">No negative keywords</p><p class="lm-d">Impressions on irrelevant and informational queries.</p></div></div>
+            <div class="lmi"><span class="lm-n">4</span><div><p class="lm-t">Default geo &amp; schedule</p><p class="lm-d">24/7 nationwide impressions with no bid adjustments.</p></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="sfoot"><img src="logo.svg" alt="RegisTeam" /><span>07 / 17</span></div>
+    </div>
+  </section>
+
+  <!-- ===== 8 · LAYOUT 4 · TILES ===== -->
+  <section class="rt-v2 aud l2" data-label="Layout 4 · Tiles">
+    <div class="pad">
+      <div class="shead"><span class="kl">→ Findings · small bugs</span><span class="kr">Layout 04 · Tiles</span></div>
+      <div class="sbody">
+        <div class="ahead">
+          <div class="htxt"><p class="eyebrow">Quick list</p><h2 class="dhead sm">Small but <span class="ital">important</span></h2></div>
+          <p class="aintro">Bugs that are small alone but together noticeably cut conversion. One frame each.</p>
+        </div>
+        <div class="tiles">
+          <div class="tile"><div class="ph tile-ph"><div class="ph-hint"><span class="ph-ic">🖼</span>Shot</div></div><span class="tile-flag bad">✕</span><p class="tile-t">No UTM tags</p><p class="tile-d">Traffic isn't tagged — sources aren't read in analytics.</p></div>
+          <div class="tile"><div class="ph tile-ph"><div class="ph-hint"><span class="ph-ic">🖼</span>Shot</div></div><span class="tile-flag bad">✕</span><p class="tile-t">Button not clickable</p><p class="tile-d">The mobile CTA is covered by a banner — leads are lost.</p></div>
+          <div class="tile"><div class="ph tile-ph"><div class="ph-hint"><span class="ph-ic">🖼</span>Shot</div></div><span class="tile-flag warn">!</span><p class="tile-t">Broken layout</p><p class="tile-d">The grid breaks at 360px on the landing — content overlaps.</p></div>
+          <div class="tile"><div class="ph tile-ph"><div class="ph-hint"><span class="ph-ic">🖼</span>Shot</div></div><span class="tile-flag warn">!</span><p class="tile-t">Slow loading</p><p class="tile-d">LCP 4.8s — heavy images with no compression or lazy-load.</p></div>
+        </div>
+      </div>
+      <div class="sfoot"><img src="logo.svg" alt="RegisTeam" /><span>08 / 17</span></div>
+    </div>
+  </section>
+
+  <!-- ===== 9 · LAYOUT 5 · MACRO FOCUS ===== -->
+  <section class="rt-v2 aud l3 on-dark" data-label="Layout 5 · Macro focus">
+    <div class="ph bg"><div class="ph-hint on-ink"><span class="ph-ic">🖼</span>Full-background screenshot</div></div>
+    <div class="l3-overlay"></div>
+    <div class="l3-spot" style="top: 300px; left: 1180px;"><span class="spot-val">80%</span><span class="spot-cap">of budget</span></div>
+    <div class="pad">
+      <div class="shead"><span class="kl">→ Key takeaway</span><span class="kr">Layout 05 · Macro focus</span></div>
+      <div class="sbody">
+        <div class="l3-verdict">
+          <span class="v-eyebrow">Shock number</span>
+          <h2>You're wasting <span class="acc">80% of budget</span><br/>on junk queries</h2>
+          <p>[Over the last 30 days only 20% of spend led to target actions. The rest — irrelevant clicks that don't convert.]</p>
+        </div>
+      </div>
+      <div class="sfoot"><img src="logo.svg" alt="RegisTeam" /><span>09 / 17</span></div>
+    </div>
+  </section>
+
+  <!-- ===== 10 · LAYOUT 6 · SCREENSHOT + METRIC ===== -->
+  <section class="rt-v2 aud lmetric" data-label="Layout 6 · Screenshot + metric">
+    <div class="pad">
+      <div class="shead"><span class="kl">→ Finding 04</span><span class="kr">Layout 06 · Screenshot + metric</span></div>
+      <div class="sbody">
+        <div class="lmt-grid">
+          <div class="lmt-shot"><div class="ph"><div class="ph-hint"><span class="ph-ic">🖼</span>Drop a screenshot</div></div></div>
+          <div class="lmt-text">
+            <p class="kk">Finding 04 · cost-per-click overpay</p>
+            <div class="lmt-big"><span class="v">2.4×</span><span class="cap">overpay per click<br/>vs market CPC</span></div>
+            <div class="pr-block bad"><span class="pr-lab">Problem</span><p>[Bids set too high manually, competition on broad keywords. Average CPC $0.62 vs market ~$0.26 in the niche.]</p></div>
+            <div class="pr-block ok"><span class="pr-lab">Solution</span><p>[Smart bidding for conversions, keyword cleanup, geo/time adjustments. Goal — bring CPC back to market.]</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="sfoot"><img src="logo.svg" alt="RegisTeam" /><span>10 / 17</span></div>
+    </div>
+  </section>
+
+  <!-- ===== 11 · SUMMARY + CALCULATOR ===== -->
+  <section class="rt-v2 aud lsum" data-label="Summary + calculator">
+    <div class="pad">
+      <div class="shead"><span class="kl">→ 011 / Summary</span><span class="kr">Potential from the fixes</span></div>
+      <div class="sbody">
+        <div class="ahead">
+          <div class="htxt"><p class="eyebrow">What it adds up to</p><h2 class="dhead sm">Combined <span class="ital">potential</span></h2></div>
+          <p class="aintro">Each fix adds a lift on its own, and together they work toward the key metric. Below — the approximate effect.</p>
+        </div>
+        <div class="sum-wrap">
+          <div class="fix-list">
+            <div class="fix"><span class="fix-t">Traffic cleanup · negatives</span><span class="fix-imp">−30% spend</span></div>
+            <div class="fix"><span class="fix-t">Proper conversion tracking</span><span class="fix-imp">optimization base</span></div>
+            <div class="fix"><span class="fix-t">Campaign restructuring</span><span class="fix-imp">+bidding efficiency</span></div>
+            <div class="fix"><span class="fix-t">Site &amp; landing CRO</span><span class="fix-imp">+15% conversion</span></div>
+            <div class="fix"><span class="fix-t">Remarketing Google + Meta</span><span class="fix-imp">+recovery</span></div>
+          </div>
+          <div class="calc">
+            <span class="calc-h">Result calculator</span>
+            <div class="calc-hero">
+              <span class="ch-lab">Leads / month</span>
+              <div class="ch-row"><span class="ch-from">~64</span><span class="ch-arr">→</span><span class="ch-to">~130</span></div>
+              <span class="ch-delta">+100% potential</span>
+            </div>
+            <div class="calc-sec">
+              <span class="cs-lab">Cost per lead (CPL)</span>
+              <div class="cs-row"><span class="cs-from">$23</span><span class="cs-arr">→</span><span class="cs-to">~$11</span></div>
+            </div>
+          </div>
+        </div>
+        <p class="disclaimer">Figures are estimates based on our experience with clients' ad accounts. Exact numbers may differ — we'll see clear results after the first test month of working together.</p>
+      </div>
+      <div class="sfoot"><img src="logo.svg" alt="RegisTeam" /><span>11 / 17</span></div>
+    </div>
+  </section>
+
+  <!-- ===== 12 · ACTION PLAN (TIME-GRADED) ===== -->
+  <section class="rt-v2 aud lplan" data-label="Action plan">
+    <div class="pad">
+      <div class="shead"><span class="kl">→ 012 / Action plan</span><span class="kr">What we fix and when</span></div>
+      <div class="sbody">
+        <div class="ahead">
+          <div class="htxt"><p class="eyebrow">Fix roadmap</p><h2 class="dhead sm">What and <span class="ital">when</span> we fix</h2></div>
+          <p class="aintro">A clear gradation of priorities: what we start right away, what within the first two weeks, and what over the month.</p>
+        </div>
+        <div class="plan">
+          <div class="pl now">
+            <div class="pl-h"><span class="pl-badge">Tomorrow</span><span class="pl-sub">quick fixes</span></div>
+            <ul>
+              <li>Add negative keywords</li>
+              <li>Pause unprofitable campaigns</li>
+              <li>Fix the mobile CTA</li>
+            </ul>
+          </div>
+          <div class="pl wk">
+            <div class="pl-h"><span class="pl-badge">In 2 weeks</span><span class="pl-sub">foundation</span></div>
+            <ul>
+              <li>Import conversions, GTM / GA4</li>
+              <li>Fill in ad extensions</li>
+              <li>First campaign-structure cleanup</li>
+              <li>Basic site CRO fixes</li>
+            </ul>
+          </div>
+          <div class="pl mo">
+            <div class="pl-h"><span class="pl-badge">In 1 month</span><span class="pl-sub">rebuild</span></div>
+            <ul>
+              <li>Restructure campaigns by intent</li>
+              <li>Launch remarketing (Google + Meta)</li>
+              <li>Smart bidding for conversions</li>
+              <li>A/B tests of ads &amp; landings</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="sfoot"><img src="logo.svg" alt="RegisTeam" /><span>12 / 17</span></div>
+    </div>
+  </section>
+
+  <!-- ===== 13 · 3-MONTH STRATEGY + GROWTH ===== -->
+  <section class="rt-v2 aud astrat" data-label="Strategy 3 mo">
+    <div class="pad">
+      <div class="shead"><span class="kl">→ 013 / Strategy</span><span class="kr">1–3 month plan</span></div>
+      <div class="sbody">
+        <div class="ahead">
+          <div class="htxt"><p class="eyebrow">Long-term strategy</p><h2 class="dhead sm">How we grow the project <span class="ital">in 3 months</span></h2></div>
+          <p class="aintro">After the quick fixes — systematic work. An approximate month-by-month plan and growth potential.</p>
+        </div>
+        <div class="months">
+          <div class="mo">
+            <div class="mo-h"><span class="mo-n">Month 1</span><span class="mo-d">Foundation</span></div>
+            <ul><li>Campaign restructuring</li><li>Full analytics &amp; conversions</li><li>Site CRO fixes</li><li>Traffic cleanup</li></ul>
+          </div>
+          <div class="mo">
+            <div class="mo-h"><span class="mo-n">Month 2</span><span class="mo-d">Scaling</span></div>
+            <ul><li>Performance Max + Shopping</li><li>Launch remarketing</li><li>A/B ad tests</li><li>First new landings</li></ul>
+          </div>
+          <div class="mo">
+            <div class="mo-h"><span class="mo-n">Month 3</span><span class="mo-d">Optimization</span></div>
+            <ul><li>Scale the winning combos</li><li>Lower cost per lead</li><li>Omnichannel (Meta + Video)</li><li>Forecast &amp; growth plan</li></ul>
+          </div>
+        </div>
+        <div class="growth">
+          <span class="gr-dot"></span>
+          <div class="gr-txt"><span class="gr-t">3-month potential</span><span class="gr-d">from chaotic spend — to a predictable flow of leads</span></div>
+          <div class="gr-metrics"><span class="grm">Leads <b>×2</b></span><span class="grm">CPL <b>−2×</b></span><span class="grm">ROAS <b>stable +</b></span></div>
+        </div>
+      </div>
+      <div class="sfoot"><img src="logo.svg" alt="RegisTeam" /><span>13 / 17</span></div>
+    </div>
+  </section>
+
+  <!-- ===== 14 · PROPOSAL ===== -->
+  <section class="rt-v2 aud aprop" data-label="Proposal">
+    <span class="gacc rh-e" style="bottom: 150px; right: 180px; width: 20px; height: 20px;"></span>
+    <div class="pad">
+      <div class="shead"><span class="kl">→ 014 / Proposal</span><span class="kr">Estimate · where to start</span></div>
+      <div class="sbody">
+        <div class="ahead">
+          <div class="htxt"><p class="eyebrow">Our proposal</p><h2 class="dhead sm">Where to <span class="ital">start</span></h2></div>
+          <p class="aintro">Two engagement formats for the scope. Detailed packages — in a separate proposal.</p>
+        </div>
+        <div class="prop-tiers">
+          <div class="ptier">
+            <p class="pt-name">OneSource</p>
+            <p class="pt-desc">A balanced start from one key channel.</p>
+            <div class="pt-price"><span class="pt-pl">from</span><span class="pt-pv">$990<span class="u"> / mo</span></span></div>
+            <ul><li>Full Google Ads</li><li>CRO of the current site</li><li>Analytics: GTM, GA4, Clarity</li><li>Meta retargeting up to 20% of budget</li></ul>
+          </div>
+          <div class="ptier feat">
+            <span class="pt-badge">Recommended</span>
+            <p class="pt-name">Performance+</p>
+            <p class="pt-desc">Omnichannel growth with landing tests.</p>
+            <div class="pt-price"><span class="pt-pl">price</span><span class="pt-pv">on request</span></div>
+            <ul><li>Omnichannel: Google + Meta</li><li>CRO + up to 2 new landings/mo</li><li>Landing build with AI</li><li>CRM sync</li></ul>
+          </div>
+        </div>
+      </div>
+      <div class="sfoot"><img src="logo.svg" alt="RegisTeam" /><span>14 / 17</span></div>
+    </div>
+  </section>
+
+  <!-- ===== 15 · NEXT STEPS / CTA ===== -->
+  <section class="rt-v2 aud acta on-dark" data-label="Next Steps">
+    <div class="glow"></div>
+    <div class="pad">
+      <div class="shead"><span class="kl">→ 015 / Next Steps</span><span class="kr">Where we start</span></div>
+      <div class="sbody">
+        <p class="eyebrow">Next steps</p>
+        <h2>Ready to <span class="acc">start?</span></h2>
+        <div class="steps">
+          <div class="stp"><div class="num">Step 01</div><p class="t">Approve the plan</p><p class="d">We agree on priorities, goals and KPIs from the audit.</p></div>
+          <div class="stp"><div class="num">Step 02</div><p class="t">Sign the contract</p><p class="d">We lock the scope, timeline and results guarantee.</p></div>
+          <div class="stp"><div class="num">Step 03</div><p class="t">Kick off the work</p><p class="d">We start with quick fixes — first changes this week.</p></div>
+        </div>
+        <div class="bottom">
+          <div class="contact"><span class="lab">Contact</span><a class="tel" href="tel:+380947105100">+38 094 710 51 00</a><a class="em" href="mailto:hello@registeam.com">hello@registeam.com</a></div>
+          <button class="cta-btn">Approve the plan <span class="a">→</span></button>
+        </div>
+      </div>
+      <div class="sfoot"><img src="logo.svg" alt="RegisTeam" /><span>Thank you · registeam.net</span></div>
+    </div>
+  </section>
+
+  <!-- ===== 16 · AUDITOR UI-KIT · 1 ===== -->
+  <section class="rt-v2 aud akit" data-label="UI-kit · 1">
+    <div class="pad">
+      <div class="shead"><span class="kl">→ Tech slide · 1/2</span><span class="kr">Auditor UI-kit · core overlays</span></div>
+      <div class="sbody">
+        <div class="ahead">
+          <div class="htxt"><p class="eyebrow">Overlay library</p><h2 class="dhead sm">Auditor <span class="ital">UI-kit</span></h2></div>
+          <p class="aintro">Copy these elements and overlay them on your screenshots. All in brand colors.</p>
+        </div>
+        <div class="kit">
+          <div class="kit-box">
+            <span class="kit-lab">Highlight markers</span>
+            <div class="kit-row"><span class="km-rect" style="width:150px;height:74px;"></span><span class="km-rect" style="width:96px;height:96px;"></span><span class="km-circle" style="width:90px;height:90px;"></span></div>
+          </div>
+          <div class="kit-box">
+            <span class="kit-lab">Arrows</span>
+            <div class="kit-row arrows">
+              <span class="ka"><svg viewBox="0 0 120 40" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20 H104"/><path d="M86 6 L110 20 L86 34"/></svg></span>
+              <span class="ka rot"><svg viewBox="0 0 120 40" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20 H104"/><path d="M86 6 L110 20 L86 34"/></svg></span>
+              <span class="ka curve"><svg viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12 C 60 12, 70 36, 98 48"/><path d="M76 50 L102 48 L100 24"/></svg></span>
+            </div>
+          </div>
+          <div class="kit-box">
+            <span class="kit-lab">Icons</span>
+            <div class="kit-row"><span class="ki"><span>🔍</span></span><span class="ki bad"><span>!</span></span><span class="ki"><span>🔥</span></span><span class="ki ok"><span>✓</span></span></div>
+          </div>
+          <div class="kit-box wide">
+            <span class="kit-lab">Sticker labels</span>
+            <div class="kit-row stickers"><span class="ks bad">Error here</span><span class="ks ink">Comment</span><span class="ks ok">Correct</span><span class="ks warn">−80% budget</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="sfoot"><img src="logo.svg" alt="RegisTeam" /><span>16 / 17</span></div>
+    </div>
+  </section>
+
+  <!-- ===== 17 · AUDITOR UI-KIT · 2 ===== -->
+  <section class="rt-v2 aud akit akit2" data-label="UI-kit · 2">
+    <div class="pad">
+      <div class="shead"><span class="kl">→ Tech slide · 2/2</span><span class="kr">Auditor UI-kit · extended elements</span></div>
+      <div class="sbody">
+        <div class="ahead">
+          <div class="htxt"><p class="eyebrow">Overlay library</p><h2 class="dhead sm">UI-kit · <span class="ital">extended</span></h2></div>
+          <p class="aintro">More tools to emphasize findings: number accents, statuses, data redaction, callouts.</p>
+        </div>
+        <div class="kit kit-3">
+          <div class="kit-box">
+            <span class="kit-lab">Numbered markers</span>
+            <div class="kit-row"><span class="num-pin">1</span><span class="num-pin out">2</span><span class="num-pin ink">3</span></div>
+          </div>
+          <div class="kit-box">
+            <span class="kit-lab">Delta badges</span>
+            <div class="kit-row"><span class="delta up">↑ 32%</span><span class="delta down">↓ 80%</span></div>
+          </div>
+          <div class="kit-box">
+            <span class="kit-lab">Status pills</span>
+            <div class="kit-row wrap"><span class="statpill ok">Good</span><span class="statpill warn">Attention</span><span class="statpill bad">Critical</span></div>
+          </div>
+          <div class="kit-box">
+            <span class="kit-lab">Highlighter</span>
+            <div class="kit-row col"><span class="hl-demo">Text with <span class="hl">highlight</span></span><span class="hl-demo">and <span class="hl line">underline</span></span></div>
+          </div>
+          <div class="kit-box">
+            <span class="kit-lab">Redact data · callout</span>
+            <div class="kit-row col">
+              <span class="redact">data hidden</span>
+              <span class="callout"><span class="co-dot"></span><span class="co-line"></span><span class="co-lbl">comment</span></span>
+            </div>
+          </div>
+          <div class="kit-box">
+            <span class="kit-lab">Magnifier · crop frame</span>
+            <div class="kit-row"><span class="zoom"></span><span class="crop"><i></i><i></i><i></i><i></i></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="sfoot"><img src="logo.svg" alt="RegisTeam" /><span>17 / 17</span></div>
+    </div>
+  </section>
+
+</deck-stage>
+</body>
+</html>

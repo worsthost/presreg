@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>RegisTeam — Radii</title>
+<link rel="stylesheet" href="../colors_and_type.css" />
+<style>
+  body { margin: 0; padding: 24px 28px; background: #fff; }
+  .row { display: flex; align-items: flex-end; gap: 22px; }
+  .item { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .box { width: 90px; height: 90px; background: #fff; border: 1.5px solid rgba(14,20,40,0.12); box-shadow: 0 2px 4px rgba(14,20,40,0.04); display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 11px; color: var(--ink-500); }
+  .name { font-family: var(--font-mono); font-size: 11px; color: var(--ink-500); }
+  .caption { margin-top: 14px; font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-500); }
+</style>
+</head>
+<body class="rt-v2">
+  <div class="row">
+    <div class="item"><div class="box" style="border-radius:4px">4</div><div class="name">--radius-xs</div></div>
+    <div class="item"><div class="box" style="border-radius:8px">8</div><div class="name">--radius-sm</div></div>
+    <div class="item"><div class="box" style="border-radius:10px">10</div><div class="name">--radius-md</div></div>
+    <div class="item"><div class="box" style="border-radius:14px">14</div><div class="name">--radius-lg</div></div>
+    <div class="item"><div class="box" style="border-radius:20px">20</div><div class="name">--radius-xl</div></div>
+    <div class="item"><div class="box" style="border-radius:9999px;width:130px">pill</div><div class="name">--radius-pill</div></div>
+  </div>
+  <div class="caption">→ Cards 14 · Buttons pill · Inputs 10 · Sections 20</div>
+</body>
+</html>

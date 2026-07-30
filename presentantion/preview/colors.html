@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>RegisTeam V2 — Modern palette</title>
+<link rel="stylesheet" href="../colors_and_type.css" />
+<style>
+  body { margin: 0; padding: 22px 26px; background: #fff; }
+  .rt-v2 .stack { display: flex; flex-direction: column; gap: 14px; }
+  .rt-v2 .rampblock { display: flex; align-items: stretch; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-sm); }
+  .rt-v2 .sw { flex: 1; padding: 14px 12px; display: flex; flex-direction: column; justify-content: space-between; min-height: 78px; }
+  .rt-v2 .sw .name { font-family: var(--font-mono); font-size: 10px; font-weight: 500; letter-spacing: 0.05em; opacity: 0.85; }
+  .rt-v2 .sw .hex { font-family: var(--font-mono); font-size: 11px; font-weight: 600; }
+  .rt-v2 .dark { color: #fff; }
+  .rt-v2 .lite { color: var(--ink-800); }
+  .rt-v2 .label { display: flex; align-items: baseline; justify-content: space-between; padding: 0 4px; }
+  .rt-v2 .label .l { font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-500); }
+  .rt-v2 .label .r { font-family: var(--font-mono); font-size: 11px; color: var(--ink-400); }
+</style>
+</head>
+<body>
+<div class="rt-v2 stack">
+  <div class="label"><span class="l">Ink — primary</span><span class="r">--ink-* · text + dark surfaces</span></div>
+  <div class="rampblock">
+    <div class="sw lite" style="background:var(--ink-50)"><span class="name">50</span><span class="hex">#F4F6FB</span></div>
+    <div class="sw lite" style="background:var(--ink-100)"><span class="name">100</span><span class="hex">#E5E9F1</span></div>
+    <div class="sw lite" style="background:var(--ink-200)"><span class="name">200</span><span class="hex">#C8CFDD</span></div>
+    <div class="sw lite" style="background:var(--ink-300)"><span class="name">300</span><span class="hex">#97A0B5</span></div>
+    <div class="sw dark" style="background:var(--ink-500)"><span class="name">500</span><span class="hex">#353F55</span></div>
+    <div class="sw dark" style="background:var(--ink-700)"><span class="name">700</span><span class="hex">#141A2E</span></div>
+    <div class="sw dark" style="background:var(--ink-800)"><span class="name">800 · primary</span><span class="hex">#0E1428</span></div>
+    <div class="sw dark" style="background:var(--ink-900)"><span class="name">900</span><span class="hex">#070B1A</span></div>
+  </div>
+
+  <div class="label"><span class="l">Electric — brand accent</span><span class="r">--elec-* · CTAs · links</span></div>
+  <div class="rampblock">
+    <div class="sw lite" style="background:var(--elec-50)"><span class="name">50</span><span class="hex">#ECF1FF</span></div>
+    <div class="sw lite" style="background:var(--elec-100)"><span class="name">100</span><span class="hex">#D5DEFF</span></div>
+    <div class="sw lite" style="background:var(--elec-200)"><span class="name">200</span><span class="hex">#ACBCFF</span></div>
+    <div class="sw dark" style="background:var(--elec-400)"><span class="name">400</span><span class="hex">#4F68FB</span></div>
+    <div class="sw dark" style="background:var(--elec-500)"><span class="name">500 · accent</span><span class="hex">#2A4BF0</span></div>
+    <div class="sw dark" style="background:var(--elec-600)"><span class="name">600</span><span class="hex">#1E36CC</span></div>
+    <div class="sw dark" style="background:var(--elec-700)"><span class="name">700</span><span class="hex">#1729A3</span></div>
+  </div>
+
+  <div class="label"><span class="l">Coral — signal</span><span class="r">--coral-* · stats · alarm</span></div>
+  <div class="rampblock">
+    <div class="sw lite" style="background:var(--coral-50)"><span class="name">50</span><span class="hex">#FFEDEE</span></div>
+    <div class="sw lite" style="background:var(--coral-100)"><span class="name">100</span><span class="hex">#FFD0D4</span></div>
+    <div class="sw dark" style="background:var(--coral-300)"><span class="name">300</span><span class="hex">#FF7682</span></div>
+    <div class="sw dark" style="background:var(--coral-400)"><span class="name">400</span><span class="hex">#FF5562</span></div>
+    <div class="sw dark" style="background:var(--coral-500)"><span class="name">500 · signal</span><span class="hex">#FF3D4E</span></div>
+    <div class="sw dark" style="background:var(--coral-600)"><span class="name">600</span><span class="hex">#E0202F</span></div>
+    <div class="sw dark" style="background:var(--coral-700)"><span class="name">700</span><span class="hex">#B3141F</span></div>
+  </div>
+
+  <div class="label"><span class="l">Sand — warm surface</span><span class="r">--sand-* · alt sections</span></div>
+  <div class="rampblock">
+    <div class="sw lite" style="background:var(--sand-50)"><span class="name">50</span><span class="hex">#FBF8F2</span></div>
+    <div class="sw lite" style="background:var(--sand-100)"><span class="name">100 · surface</span><span class="hex">#F4EFE5</span></div>
+    <div class="sw lite" style="background:var(--sand-150)"><span class="name">150</span><span class="hex">#E9E2D3</span></div>
+    <div class="sw lite" style="background:var(--sand-200)"><span class="name">200</span><span class="hex">#DDD3BD</span></div>
+  </div>
+</div>
+</body>
+</html>

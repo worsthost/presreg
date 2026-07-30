@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>RegisTeam V2 — Modern stat block</title>
+<link rel="stylesheet" href="../colors_and_type.css" />
+<style>
+  body { margin: 0; padding: 28px 26px; background: #fff; }
+  .rt-v2 .frame { background: var(--sand-100); border-radius: 20px; padding: 32px 30px; position: relative; overflow: hidden; }
+  .rt-v2 .grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: auto auto auto; column-gap: 32px; row-gap: 16px; align-items: end; }
+  .rt-v2 .eye { font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-400); grid-row: 1; }
+  .rt-v2 .num { font-family: var(--font-display); font-weight: 800; font-size: 96px; line-height: 0.88; letter-spacing: -0.045em; color: var(--ink-800); grid-row: 2; font-variant-numeric: tabular-nums; display: flex; align-items: baseline; gap: 4px; }
+  .rt-v2 .num--coral { color: var(--coral-500); }
+  .rt-v2 .num--elec { color: var(--elec-500); }
+  .rt-v2 .num .sml { font-size: 48px; opacity: 0.7; font-weight: 700; }
+  .rt-v2 .num .tag { font-size: 24px; font-weight: 600; color: var(--ink-500); letter-spacing: 0; margin-left: 6px; }
+  .rt-v2 .lbl { font-size: 14px; line-height: 1.4; color: var(--ink-500); max-width: 220px; grid-row: 3; }
+  .rt-v2 .topline { position: absolute; top: 18px; left: 30px; right: 30px; display: flex; justify-content: space-between; align-items: center; }
+  .rt-v2 .topline .l { font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-500); }
+  .rt-v2 .topline .r { font-family: var(--font-mono); font-size: 11px; color: var(--ink-400); }
+</style>
+</head>
+<body>
+<div class="rt-v2">
+  <div class="frame">
+    <div class="topline"><span class="l">→ Case results</span><span class="r">2024 — 2026</span></div>
+    <div class="grid" style="margin-top: 30px;">
+      <span class="eye" style="grid-column:1">Connectic · Facebook Ads</span>
+      <span class="eye" style="grid-column:2">Energy industry · SEO</span>
+      <span class="eye" style="grid-column:3">Food delivery · Google Ads</span>
+
+      <span class="num num--coral" style="grid-column:1">167<span class="tag">leads</span></span>
+      <span class="num" style="grid-column:2">×12<span class="tag">growth</span></span>
+      <span class="num num--elec" style="grid-column:3"><span class="sml">$</span>4.9<span class="tag">CPO</span></span>
+
+      <span class="lbl" style="grid-column:1">applications in the 2nd month — outperforming plan by 67%</span>
+      <span class="lbl" style="grid-column:2">keywords ranking in Google TOP-10</span>
+      <span class="lbl" style="grid-column:3">cost per order across first month, 337 orders total</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>
